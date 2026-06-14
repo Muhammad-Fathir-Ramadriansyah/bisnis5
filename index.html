@@ -1,0 +1,2410 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BISNIS5 – Kuasai Bisnis dalam 5 Langkah Mudah</title>
+  <meta name="description" content="Platform edukasi bisnis gratis untuk pemula. Pelajari cara memulai dan mengelola usaha UMKM dalam 5 langkah praktis." />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui'],
+          },
+          colors: {
+            brand: {
+              blue: {
+                DEFAULT: '#2563EB',
+                light:   '#DBEAFE',
+                dark:    '#1D4ED8',
+              },
+              green: {
+                DEFAULT: '#059669',
+                light:   '#D1FAE5',
+                dark:    '#047857',
+              },
+            },
+          },
+          backgroundImage: {
+            'hero-gradient': 'linear-gradient(135deg, #EFF6FF 0%, #ECFDF5 100%)',
+          },
+        },
+      },
+    }
+  </script>
+
+  <style>
+    /* Smooth hover transitions globally */
+    * { transition-property: color, background-color, border-color, box-shadow, transform, opacity; transition-timing-function: cubic-bezier(0.4,0,0.2,1); transition-duration: 200ms; }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #F1F5F9; }
+    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 999px; }
+
+    /* Pill badge shimmer */
+    @keyframes shimmer {
+      0%   { background-position: -200% center; }
+      100% { background-position:  200% center; }
+    }
+    .badge-shimmer {
+      background: linear-gradient(90deg, #059669, #2563EB, #059669);
+      background-size: 200% auto;
+      animation: shimmer 3s linear infinite;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Card hover lift */
+    .card-lift:hover { transform: translateY(-4px); box-shadow: 0 12px 32px -4px rgba(37,99,235,.15); }
+
+    /* Checklist strikethrough when checked (fallback for browsers without :has) */
+    .pillar-check:checked ~ span {
+      text-decoration: line-through;
+      color: #94a3b8;
+    }
+
+    /* BEP input – remove number spinners for cleaner look */
+    input[type=number]::-webkit-inner-spin-button,
+    input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+    input[type=number] { -moz-appearance: textfield; }
+
+    /* Smooth show/hide for bep results */
+    #bep-output { animation: fadeInUp 0.3s ease forwards; }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0);   }
+    }
+    /* Toast slide */
+    #bisnis5-toast { will-change: transform, opacity; }
+
+    /* ── AI panel input shake ── */
+    @keyframes inputShake {
+      0%, 100% { transform: translateX(0); }
+      20%       { transform: translateX(-5px); }
+      40%       { transform: translateX(5px); }
+      60%       { transform: translateX(-4px); }
+      80%       { transform: translateX(4px); }
+    }
+    .input-shake { animation: inputShake 0.4s ease; }
+
+    /* ── AI loading spinner ── */
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .animate-spin { animation: spin 0.7s linear infinite; }
+
+    /* ── AI result card sections stagger-in ── */
+    #ai-result .rounded-xl {
+      animation: fadeInUp 0.3s ease both;
+    }
+    #ai-result .rounded-xl:nth-child(1) { animation-delay: 0.05s; }
+    #ai-result .rounded-xl:nth-child(2) { animation-delay: 0.15s; }
+    #ai-result .rounded-xl:nth-child(3) { animation-delay: 0.25s; }
+
+    /* Quiz option selected state (CSS fallback for has() support) */
+    .quiz-option-label:has(input:checked) {
+      border-color: #2563EB;
+      background-color: #EFF6FF;
+      color: #2563EB;
+    }
+    /* Quiz dot active scale */
+    .quiz-dot { transition: transform 0.2s ease, background-color 0.2s ease; }
+
+    /* Quiz feedback slide-in */
+    #quiz-feedback:not(.hidden) {
+      animation: fadeInUp 0.25s ease forwards;
+    }
+
+    /* ── Tooltip term underline ── */
+    .tooltip-term {
+      position: relative;
+      display: inline;
+      font-weight: 700;
+      color: #2563EB;
+      border-bottom: 2px dashed #93C5FD;
+      cursor: help;
+      white-space: nowrap;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+    .tooltip-term:hover,
+    .tooltip-term:focus {
+      color: #1D4ED8;
+      border-bottom-color: #2563EB;
+      outline: none;
+    }
+
+    /* ── Tooltip pop-up bubble ── */
+    #bisnis5-tooltip {
+      position: fixed;
+      z-index: 99999;
+      max-width: 240px;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(4px) scale(0.97);
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+    #bisnis5-tooltip.tt-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    #bisnis5-tooltip .tt-inner {
+      background: #1E293B;
+      color: #F1F5F9;
+      font-size: 12px;
+      line-height: 1.55;
+      font-weight: 500;
+      border-radius: 12px;
+      padding: 10px 13px;
+      box-shadow: 0 8px 28px -4px rgba(0,0,0,0.35);
+    }
+    #bisnis5-tooltip .tt-term {
+      display: block;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #60A5FA;
+      margin-bottom: 4px;
+    }
+    #bisnis5-tooltip .tt-arrow {
+      width: 10px;
+      height: 6px;
+      overflow: hidden;
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    #bisnis5-tooltip .tt-arrow::after {
+      content: '';
+      display: block;
+      width: 10px;
+      height: 10px;
+      background: #1E293B;
+      transform: rotate(45deg) translate(-2px, -2px);
+      border-radius: 2px;
+    }
+    #bisnis5-tooltip.tt-below .tt-arrow {
+      top: -5px;
+    }
+    #bisnis5-tooltip.tt-above .tt-arrow {
+      bottom: -5px;
+      transform: translateX(-50%) rotate(180deg);
+    }
+  </style>
+</head>
+
+<body class="bg-white font-sans text-slate-800 antialiased">
+
+  <!-- =========================================================
+       NAVBAR
+  ========================================================= -->
+  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-100 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <nav class="flex items-center justify-between h-16">
+
+        <!-- Logo -->
+        <a href="#" class="flex items-center gap-2 group" aria-label="BISNIS5 Beranda">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-blue to-brand-green flex items-center justify-center shadow-md group-hover:scale-105">
+            <span class="text-white font-black text-sm leading-none">B5</span>
+          </div>
+          <span class="text-xl font-black tracking-tight text-slate-900">
+            BISNIS<span class="text-brand-blue">5</span>
+          </span>
+        </a>
+
+        <!-- Free Badge -->
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-semibold shadow-sm">
+            <span class="w-2 h-2 rounded-full bg-brand-green animate-pulse"></span>
+            <span class="badge-shimmer">100% Gratis &amp; Tanpa Login</span>
+          </span>
+        </div>
+
+      </nav>
+    </div>
+  </header>
+
+
+  <!-- =========================================================
+       HERO SECTION
+  ========================================================= -->
+  <section class="bg-hero-gradient min-h-[calc(100vh-4rem)] flex items-center py-20 px-4 sm:px-6 lg:px-8 overflow-hidden relative">
+
+    <!-- Decorative blobs -->
+    <div class="absolute -top-32 -right-32 w-96 h-96 bg-blue-100 rounded-full opacity-40 blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-32 -left-32 w-96 h-96 bg-emerald-100 rounded-full opacity-40 blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-6xl mx-auto w-full relative z-10">
+      <div class="max-w-3xl mx-auto text-center space-y-8">
+
+        <!-- Eyebrow label -->
+        <span class="inline-flex items-center gap-2 rounded-full bg-brand-blue-light text-brand-blue text-xs font-semibold px-4 py-1.5 uppercase tracking-widest">
+          🚀 Platform Edukasi Bisnis UMKM #1
+        </span>
+
+        <!-- Headline -->
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-slate-900 leading-tight tracking-tight">
+          Kuasai Bisnis dalam
+          <span class="relative inline-block">
+            <span class="text-brand-blue">5 Langkah</span>
+            <svg class="absolute -bottom-1 left-0 w-full" viewBox="0 0 280 12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M2 9C60 3 140 1 278 9" stroke="#059669" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </span>
+          Mudah
+        </h1>
+
+        <!-- Subheadline -->
+        <p class="text-lg sm:text-xl text-slate-500 leading-relaxed max-w-2xl mx-auto">
+          Dari <strong class="text-slate-700 font-semibold">validasi ide</strong> hingga <strong class="text-slate-700 font-semibold">evaluasi omset</strong> — semua panduan praktis tersedia gratis, tanpa perlu mendaftar. Cocok untuk pemula yang ingin mulai usaha dari nol.
+        </p>
+
+        <!-- CTA Button row -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <button
+            type="button"
+            id="btn-ide-acak"
+            class="group relative inline-flex items-center gap-3 rounded-2xl bg-gradient-to-r from-brand-blue to-brand-blue-dark text-white font-bold text-base sm:text-lg px-8 py-4 shadow-lg shadow-blue-200 hover:shadow-xl hover:shadow-blue-300 hover:scale-105 active:scale-95 focus:outline-none focus:ring-4 focus:ring-blue-300"
+            aria-label="Dapatkan ide bisnis acak"
+          >
+            <span class="text-2xl" role="img" aria-hidden="true">🎲</span>
+            <span id="btn-ide-acak-label">Bingung Mau Bisnis Apa? Klik Ide Acak</span>
+            <span class="absolute -top-1.5 -right-1.5 w-4 h-4 bg-brand-green rounded-full animate-ping opacity-75"></span>
+          </button>
+
+          <a
+            href="#lima-langkah"
+            class="inline-flex items-center gap-2 rounded-2xl border-2 border-slate-200 bg-white text-slate-700 font-semibold text-base px-6 py-4 hover:border-brand-blue hover:text-brand-blue hover:bg-brand-blue-light focus:outline-none focus:ring-4 focus:ring-blue-200"
+          >
+            Lihat 5 Langkah
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" d="M5.22 8.22a.75.75 0 0 1 1.06 0L10 11.94l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 9.28a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd"/>
+            </svg>
+          </a>
+        </div>
+
+        <!-- ── AI Consultation Panel ── -->
+        <div class="w-full max-w-xl mx-auto space-y-3" id="ai-panel">
+
+          <!-- divider -->
+          <div class="flex items-center gap-3">
+            <div class="flex-1 h-px bg-slate-200"></div>
+            <span class="text-xs text-slate-400 font-semibold uppercase tracking-wider whitespace-nowrap">atau konsultasi ide kamu</span>
+            <div class="flex-1 h-px bg-slate-200"></div>
+          </div>
+
+          <!-- Input row -->
+          <div class="flex flex-col sm:flex-row gap-2">
+            <div class="relative flex-1">
+              <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-lg pointer-events-none select-none" aria-hidden="true">💬</span>
+              <input
+                type="text"
+                id="input-ide-user"
+                maxlength="120"
+                class="w-full rounded-xl border-2 border-slate-200 bg-white pl-10 pr-4 py-3.5 text-sm text-slate-800 font-medium placeholder:text-slate-400 focus:outline-none focus:border-brand-blue focus:ring-2 focus:ring-blue-100 shadow-sm"
+                placeholder="Ketik ide bisnismu di sini... (Contoh: Jualan Es Puding Lumer)"
+                aria-label="Masukkan ide bisnis kamu"
+                autocomplete="off"
+              />
+            </div>
+            <button
+              type="button"
+              id="btn-konsultasi-ai"
+              class="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-brand-green to-teal-600 text-white font-bold text-sm px-5 py-3.5 shadow-md shadow-green-200 hover:shadow-lg hover:shadow-green-300 hover:scale-105 active:scale-95 focus:outline-none focus:ring-4 focus:ring-green-300 whitespace-nowrap"
+              aria-label="Konsultasi ide bisnis dengan AI"
+            >
+              <span class="text-base" aria-hidden="true">🤖</span>
+              Konsultasi dengan AI
+            </button>
+          </div>
+
+          <!-- Character counter -->
+          <p class="text-right text-xs text-slate-400" aria-live="polite">
+            <span id="char-counter">0</span>/120 karakter
+          </p>
+        </div>
+
+        <!-- Ide acak result card (populated by JS) -->
+        <div id="ide-result" class="hidden w-full max-w-xl mx-auto rounded-2xl bg-white border border-blue-200 shadow-lg shadow-blue-100 overflow-hidden text-left" aria-live="polite">
+          <div class="bg-gradient-to-r from-blue-600 to-blue-700 px-5 py-3 flex items-center justify-between">
+            <p class="text-blue-200 text-xs font-semibold uppercase tracking-wide">💡 Ide Bisnis Untukmu</p>
+            <span id="ide-modal-badge" class="rounded-full bg-white/20 text-white text-xs font-bold px-2.5 py-0.5"></span>
+          </div>
+          <div class="px-5 py-4 flex items-start gap-4">
+            <span id="ide-ikon" class="text-4xl shrink-0 mt-0.5 select-none" aria-hidden="true"></span>
+            <div>
+              <h3 id="ide-judul" class="font-black text-slate-900 text-base leading-snug mb-1"></h3>
+              <p  id="ide-deskripsi" class="text-sm text-slate-500 leading-relaxed"></p>
+            </div>
+          </div>
+          <div class="px-5 pb-4">
+            <a href="#kalkulator-bep" class="inline-flex items-center gap-2 text-xs font-semibold text-brand-blue hover:underline">
+              🧮 Hitung BEP untuk ide ini →
+            </a>
+          </div>
+        </div>
+
+        <!-- AI Consultation result card (populated by JS) -->
+        <div id="ai-result" class="hidden w-full max-w-xl mx-auto rounded-2xl overflow-hidden border border-slate-200 shadow-xl shadow-slate-100 text-left" aria-live="polite">
+
+          <!-- Header -->
+          <div class="bg-gradient-to-r from-slate-800 to-slate-900 px-5 py-4 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-8 h-8 rounded-lg bg-brand-green/20 flex items-center justify-center text-lg shrink-0">🤖</div>
+              <div>
+                <p class="text-white font-bold text-sm leading-tight">Analisis AI — BISNIS5</p>
+                <p id="ai-result-title" class="text-slate-400 text-xs truncate max-w-[180px] sm:max-w-xs"></p>
+              </div>
+            </div>
+            <span class="shrink-0 rounded-full bg-brand-green/20 text-brand-green text-xs font-bold px-2.5 py-1 border border-brand-green/30">
+              Simulasi AI
+            </span>
+          </div>
+
+          <!-- Body -->
+          <div class="bg-white p-5 space-y-4">
+
+            <!-- Kelebihan -->
+            <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-4">
+              <p class="text-xs font-black text-emerald-700 uppercase tracking-wide mb-2 flex items-center gap-1.5">
+                <span aria-hidden="true">🟢</span> Kelebihan
+              </p>
+              <ul id="ai-kelebihan" class="space-y-1.5 text-sm text-emerald-900 leading-relaxed list-none"></ul>
+            </div>
+
+            <!-- Tantangan -->
+            <div class="rounded-xl bg-amber-50 border border-amber-200 p-4">
+              <p class="text-xs font-black text-amber-700 uppercase tracking-wide mb-2 flex items-center gap-1.5">
+                <span aria-hidden="true">⚠️</span> Tantangan
+              </p>
+              <ul id="ai-tantangan" class="space-y-1.5 text-sm text-amber-900 leading-relaxed list-none"></ul>
+            </div>
+
+            <!-- Langkah Pertama -->
+            <div class="rounded-xl bg-brand-blue-light border border-blue-200 p-4">
+              <p class="text-xs font-black text-brand-blue uppercase tracking-wide mb-2 flex items-center gap-1.5">
+                <span aria-hidden="true">🚀</span> Langkah Pertama (BISNIS5)
+              </p>
+              <p id="ai-langkah" class="text-sm text-blue-900 leading-relaxed"></p>
+            </div>
+
+            <!-- Footer action -->
+            <div class="flex flex-col sm:flex-row gap-2 pt-1">
+              <a href="#kalkulator-bep" class="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-brand-blue text-white text-xs font-bold px-4 py-2.5 hover:bg-brand-blue-dark focus:outline-none focus:ring-4 focus:ring-blue-200">
+                🧮 Hitung BEP Ide Ini
+              </a>
+              <button
+                type="button"
+                id="btn-ai-reset"
+                class="flex-1 inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white text-slate-500 text-xs font-semibold px-4 py-2.5 hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-slate-200"
+              >
+                🔄 Analisis Ulang
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Social proof strip -->
+        <div class="flex flex-wrap justify-center gap-6 pt-4 text-sm text-slate-500">
+          <span class="flex items-center gap-1.5">
+            <span class="text-brand-green font-bold text-base">✓</span> Tanpa daftar akun
+          </span>
+          <span class="flex items-center gap-1.5">
+            <span class="text-brand-green font-bold text-base">✓</span> Gratis selamanya
+          </span>
+          <span class="flex items-center gap-1.5">
+            <span class="text-brand-green font-bold text-base">✓</span> Panduan langkah demi langkah
+          </span>
+          <span class="flex items-center gap-1.5">
+            <span class="text-brand-green font-bold text-base">✓</span> Cocok untuk UMKM
+          </span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =========================================================
+       BUSINESS READINESS QUIZ SECTION
+  ========================================================= -->
+  <section id="quiz-bisnis" class="py-20 px-4 sm:px-6 lg:px-8 bg-white relative overflow-hidden">
+
+    <!-- Subtle background pattern -->
+    <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+      <div class="absolute top-0 left-0 w-72 h-72 bg-blue-50 rounded-full opacity-60 blur-3xl -translate-x-1/2 -translate-y-1/2"></div>
+      <div class="absolute bottom-0 right-0 w-72 h-72 bg-emerald-50 rounded-full opacity-60 blur-3xl translate-x-1/2 translate-y-1/2"></div>
+    </div>
+
+    <div class="max-w-2xl mx-auto relative z-10">
+
+      <!-- Section header -->
+      <div class="text-center mb-10 space-y-3">
+        <span class="inline-flex items-center gap-2 rounded-full bg-brand-blue-light text-brand-blue text-xs font-semibold px-4 py-1.5 uppercase tracking-widest">
+          🧠 Uji Kesiapanmu
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-black text-slate-900 leading-tight">
+          Kuis Kesiapan Bisnis
+        </h2>
+        <p class="text-slate-500 text-base leading-relaxed">
+          Jawab 3 pertanyaan situasional ini untuk mengukur seberapa siap kamu terjun ke dunia bisnis. Jujur, ya!
+        </p>
+      </div>
+
+      <!-- ── QUIZ CARD ── -->
+      <div id="quiz-container" class="rounded-3xl border border-slate-100 bg-white shadow-xl shadow-slate-100 overflow-hidden">
+
+        <!-- Progress bar header -->
+        <div class="bg-gradient-to-r from-brand-blue to-brand-blue-dark px-6 py-4 flex items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <span id="quiz-step-icon" class="text-2xl select-none" aria-hidden="true">📋</span>
+            <div>
+              <p class="text-white font-bold text-sm leading-tight" id="quiz-step-label">Pertanyaan 1 dari 3</p>
+              <p class="text-blue-200 text-xs" id="quiz-step-sub">Validasi Pasar</p>
+            </div>
+          </div>
+          <!-- Step dots -->
+          <div class="flex items-center gap-2" role="progressbar" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1" aria-label="Progres kuis">
+            <span class="quiz-dot w-2.5 h-2.5 rounded-full bg-white" data-step="0"></span>
+            <span class="quiz-dot w-2.5 h-2.5 rounded-full bg-white/30" data-step="1"></span>
+            <span class="quiz-dot w-2.5 h-2.5 rounded-full bg-white/30" data-step="2"></span>
+          </div>
+        </div>
+
+        <!-- Question area -->
+        <div class="p-6 sm:p-8">
+
+          <!-- Question text -->
+          <p id="quiz-question" class="text-slate-800 font-bold text-base sm:text-lg leading-relaxed mb-6"></p>
+
+          <!-- Options -->
+          <fieldset id="quiz-options" class="flex flex-col gap-3">
+            <legend class="sr-only">Pilih jawaban</legend>
+            <!-- Options rendered by JS -->
+          </fieldset>
+
+          <!-- Feedback box (hidden until answered) -->
+          <div id="quiz-feedback" class="hidden mt-5 rounded-2xl p-4 text-sm leading-relaxed font-medium" aria-live="polite"></div>
+
+          <!-- Action buttons -->
+          <div class="mt-6 flex flex-col sm:flex-row items-center gap-3">
+            <button
+              type="button"
+              id="btn-cek-jawaban"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-brand-blue text-white font-bold text-sm px-6 py-3 shadow-md shadow-blue-200 hover:bg-brand-blue-dark focus:outline-none focus:ring-4 focus:ring-blue-300 disabled:opacity-40 disabled:cursor-not-allowed disabled:shadow-none"
+              disabled
+            >
+              ✅ Cek Jawaban
+            </button>
+            <button
+              type="button"
+              id="btn-soal-berikutnya"
+              class="hidden w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-brand-green text-white font-bold text-sm px-6 py-3 shadow-md shadow-green-200 hover:bg-brand-green-dark focus:outline-none focus:ring-4 focus:ring-green-300"
+            >
+              Soal Berikutnya →
+            </button>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ── RESULT CARD (hidden until quiz complete) ── -->
+      <div id="quiz-result" class="hidden rounded-3xl overflow-hidden shadow-xl shadow-slate-100 border border-slate-100">
+
+        <!-- Result header – colored dynamically by JS -->
+        <div id="result-header" class="px-6 py-8 text-center space-y-3">
+          <div id="result-trophy" class="text-6xl select-none" aria-hidden="true">🏆</div>
+          <h3 id="result-badge-title" class="text-2xl font-black text-white leading-tight"></h3>
+          <p id="result-score-text" class="text-white/80 text-base font-medium"></p>
+        </div>
+
+        <!-- Score bar -->
+        <div class="bg-white px-6 sm:px-8 py-6 space-y-5">
+          <div>
+            <div class="flex justify-between text-xs font-semibold text-slate-500 mb-1.5">
+              <span>Skor Kamu</span>
+              <span id="result-score-pct" class="font-black text-slate-800"></span>
+            </div>
+            <div class="w-full bg-slate-100 rounded-full h-3">
+              <div id="result-score-bar" class="h-3 rounded-full transition-all duration-700" style="width:0%"></div>
+            </div>
+          </div>
+
+          <!-- Per-question recap -->
+          <div id="result-recap" class="space-y-3"></div>
+
+          <!-- Badge description -->
+          <div id="result-description" class="rounded-2xl p-4 text-sm leading-relaxed font-medium"></div>
+
+          <!-- CTAs -->
+          <div class="flex flex-col sm:flex-row gap-3 pt-2">
+            <a
+              href="#lima-langkah"
+              class="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-brand-blue text-white font-bold text-sm px-5 py-3 hover:bg-brand-blue-dark focus:outline-none focus:ring-4 focus:ring-blue-300 shadow-md shadow-blue-100"
+            >
+              📚 Mulai 5 Langkah Bisnis
+            </a>
+            <button
+              type="button"
+              id="btn-ulangi-quiz"
+              class="flex-1 inline-flex items-center justify-center gap-2 rounded-xl border-2 border-slate-200 bg-white text-slate-700 font-bold text-sm px-5 py-3 hover:border-brand-blue hover:text-brand-blue focus:outline-none focus:ring-4 focus:ring-blue-200"
+            >
+              🔄 Ulangi Kuis
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- =========================================================
+       5 PILLARS SECTION
+  ========================================================= -->
+  <section id="lima-langkah" class="py-20 px-4 sm:px-6 lg:px-8 bg-white">
+    <div class="max-w-6xl mx-auto">
+
+      <!-- Section header -->
+      <div class="text-center max-w-2xl mx-auto mb-14 space-y-3">
+        <span class="inline-flex items-center gap-2 rounded-full bg-brand-green-light text-brand-green text-xs font-semibold px-4 py-1.5 uppercase tracking-widest">
+          📚 Kurikulum Lengkap
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-black text-slate-900 leading-tight">
+          5 Pilar Utama Menuju<br class="hidden sm:block" /> Bisnis yang Sukses
+        </h2>
+        <p class="text-slate-500 text-base leading-relaxed">
+          Setiap pilar dirancang khusus untuk memandu kamu dari nol hingga bisnis berjalan dan menghasilkan. Ikuti urutannya dan rasakan perbedaannya.
+        </p>
+      </div>
+
+      <!-- Pillars Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+
+        <!-- ── Pilar 1 – Validasi Ide ── -->
+        <article class="card-lift rounded-2xl border border-slate-100 bg-white p-6 shadow-sm hover:border-brand-blue flex flex-col gap-4">
+          <div class="w-12 h-12 rounded-xl bg-brand-blue-light flex items-center justify-center text-2xl">💡</div>
+          <div>
+            <p class="text-xs font-bold uppercase tracking-widest text-brand-blue mb-1">Langkah 1</p>
+            <h3 class="text-base font-bold text-slate-900 leading-snug">Validasi Ide</h3>
+          </div>
+          <p class="text-sm text-slate-500 leading-relaxed">Uji sampel produk ke orang terdekat sebelum menghabiskan modal besar. Dengarkan feedback jujur mereka — bukan pujian. Lebih baik gagal di 10 sampel daripada gagal di 500 unit produksi.</p>
+
+          <!-- Progress checklist -->
+          <div class="border-t border-slate-100 pt-4 flex flex-col gap-2.5" aria-label="Daftar tugas Langkah 1">
+            <p class="text-xs font-semibold text-slate-400 uppercase tracking-wide mb-1">Progres Kamu</p>
+            <label class="checklist-item flex items-start gap-2.5 cursor-pointer group/check">
+              <input type="checkbox" class="pillar-check mt-0.5 w-4 h-4 rounded accent-blue-600 cursor-pointer shrink-0" data-key="p1-c1" aria-label="Riset kebutuhan target pasar" />
+              <span class="text-sm text-slate-600 group-has-[:checked]/check:line-through group-has-[:checked]/check:text-slate-400">Riset kebutuhan target pasar</span>
+            </label>
+            <label class="checklist-item flex items-start gap-2.5 cursor-pointer group/check">
+              <input type="checkbox" class="pillar-check mt-0.5 w-4 h-4 rounded accent-blue-600 cursor-pointer shrink-0" data-key="p1-c2" aria-label="Wawancara minimal 5 calon pembeli" />
+              <span class="text-sm text-slate-600 group-has-[:checked]/check:line-through group-has-[:checked]/check:text-slate-400">Wawancara minimal 5 calon pembeli</span>
+            </label>
+            <label class="checklist-item flex items-start gap-2.5 cursor-pointer group/check">
+              <input type="checkbox" class="pillar-check mt-0.5 w-4 h-4 rounded accent-blue-600 cursor-pointer shrink-0" data-key="p1-c3" aria-label="Analisis kompetitor di pasar lokal" />
+              <span class="text-sm text-slate-600 group-has-[:checked]/check:line-through group-has-[:checked]/check:text-slate-400">Analisis kompetitor di pasar lokal</span>
+            </label>
+            <!-- Progress bar -->
+            <div class="mt-1">
+              <div class="flex justify-between text-xs text-slate-400 mb-1">
+                <span>Progres</span>
+                <span class="progress-label font-semibold text-brand-blue" data-pillar="1">0 / 3</span>
+              </div>
+              <div class="w-full bg-slate-100 rounded-full h-1.5">
+                <div class="progress-bar bg-brand-blue h-1.5 rounded-full transition-all duration-500" data-pillar="1" style="width:0%"></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ── Pilar 2 – Hitung Modal ── -->
+        <article class="card-lift rounded-2xl border border-slate-100 bg-white p-6 shadow-sm hover:border-amber-400 flex flex-col gap-4">
+          <div class="w-12 h-12 rounded-xl bg-amber-50 flex items-center justify-center text-2xl">🧮</div>
+          <div>
+            <p class="text-xs font-bold uppercase tracking-widest text-amber-500 mb-1">Langkah 2</p>
+            <h3 class="text-base font-bold text-slate-900 leading-snug">Hitung Modal</h3>
+          </div>
+          <p class="text-sm text-slate-500 leading-relaxed">Catat semua <span class="tooltip-term" data-term="HPP">HPP</span> (Harga Pokok Penjualan), biaya operasional tetap, dan target <span class="tooltip-term" data-term="omset">omset</span> bulanan. Tanpa angka yang jelas, kamu tidak tahu apakah bisnis sebenarnya untung atau buntung.</p>
+
+          <div class="border-t border-slate-100 pt-4 flex flex-col gap-2.5" aria-label="Daftar tugas Langkah 2">
+            <p class="text-xs font-semibold text-slate-400 uppercase tracking-wide mb-1">Progres Kamu</p>
+            <label class="checklist-item flex items-start gap-2.5 cursor-pointer group/check">
+              <input type="checkbox" class="pillar-check mt-0.5 w-4 h-4 rounded accent-amber-500 cursor-pointer shrink-0" data-key="p2-c1" aria-label="Catat semua biaya modal awal" />
+              <span class="text-sm text-slate-600 group-has-[:checked]/check:line-through group-has-[:checked]/check:text-slate-400">Catat semua biaya modal awal</span>
+            </label>
+            <label class="checklist-item flex items-start gap-2.5 cursor-pointer group/check">
+              <input type="checkbox" class="pillar-check mt-0.5 w-4 h-4 rounded accent-amber-500 cursor-pointer shrink-0" data-key="p2-c2" aria-label="Hitung biaya produksi per unit" />
+              <span class="text-sm text-slate-600 group-has-[:checked]/check:line-through group-has-[:checked]/check:text-slate-400">Hitung biaya produksi per unit</span>
+            </label>
+            <label class="checklist-item flex items-start gap-2.5 cursor-pointer group/check">
+              <input type="checkbox" class="pillar-check mt-0.5 w-4 h-4 rounded accent-amber-500 cursor-pointer shrink-0" data-key="p2-c3" aria-label="Tentukan harga jual & titik BEP" />
+              <span class="text-sm text-slate-600 group-has-[:checked]/check:line-through group-has-[:checked]/check:text-slate-400">Tentukan harga jual &amp; titik BEP</span>
+            </label>
+            <div class="mt-1">
+              <div class="flex justify-between text-xs text-slate-400 mb-1">
+                <span>Progres</span>
+                <span class="progress-label font-semibold text-amber-500" data-pillar="2">0 / 3</span>
+              </div>
+              <div class="w-full bg-slate-100 rounded-full h-1.5">
+                <div class="progress-bar bg-amber-400 h-1.5 rounded-full transition-all duration-500" data-pillar="2" style="width:0%"></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ── Pilar 3 – Kelola Stok ── -->
+        <article class="card-lift rounded-2xl border border-slate-100 bg-white p-6 shadow-sm hover:border-violet-400 flex flex-col gap-4">
+          <div class="w-12 h-12 rounded-xl bg-violet-50 flex items-center justify-center text-2xl">📦</div>
+          <div>
+            <p class="text-xs font-bold uppercase tracking-widest text-violet-500 mb-1">Langkah 3</p>
+            <h3 class="text-base font-bold text-slate-900 leading-snug">Kelola Stok</h3>
+          </div>
+          <p class="text-sm text-slate-500 leading-relaxed">Tentukan batas aman minimum stok barang agar tidak kehabisan menu terlaris di saat permintaan sedang tinggi. Aturan sederhananya: saat stok menyentuh angka minimum, langsung pesan ulang ke supplier.</p>
+
+          <div class="border-t border-slate-100 pt-4 flex flex-col gap-2.5" aria-label="Daftar tugas Langkah 3">
+            <p class="text-xs font-semibold text-slate-400 uppercase tracking-wide mb-1">Progres Kamu</p>
+            <label class="checklist-item flex items-start gap-2.5 cursor-pointer group/check">
+              <input type="checkbox" class="pillar-check mt-0.5 w-4 h-4 rounded accent-violet-500 cursor-pointer shrink-0" data-key="p3-c1" aria-label="Buat daftar inventaris awal" />
+              <span class="text-sm text-slate-600 group-has-[:checked]/check:line-through group-has-[:checked]/check:text-slate-400">Buat daftar inventaris awal</span>
+            </label>
+            <label class="checklist-item flex items-start gap-2.5 cursor-pointer group/check">
+              <input type="checkbox" class="pillar-check mt-0.5 w-4 h-4 rounded accent-violet-500 cursor-pointer shrink-0" data-key="p3-c2" aria-label="Tentukan stok minimum & reorder point" />
+              <span class="text-sm text-slate-600 group-has-[:checked]/check:line-through group-has-[:checked]/check:text-slate-400">Tentukan stok minimum &amp; reorder point</span>
+            </label>
+            <label class="checklist-item flex items-start gap-2.5 cursor-pointer group/check">
+              <input type="checkbox" class="pillar-check mt-0.5 w-4 h-4 rounded accent-violet-500 cursor-pointer shrink-0" data-key="p3-c3" aria-label="Catat keluar-masuk barang setiap hari" />
+              <span class="text-sm text-slate-600 group-has-[:checked]/check:line-through group-has-[:checked]/check:text-slate-400">Catat keluar-masuk barang setiap hari</span>
+            </label>
+            <div class="mt-1">
+              <div class="flex justify-between text-xs text-slate-400 mb-1">
+                <span>Progres</span>
+                <span class="progress-label font-semibold text-violet-500" data-pillar="3">0 / 3</span>
+              </div>
+              <div class="w-full bg-slate-100 rounded-full h-1.5">
+                <div class="progress-bar bg-violet-400 h-1.5 rounded-full transition-all duration-500" data-pillar="3" style="width:0%"></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ── Pilar 4 – Pemasaran Digital ── -->
+        <article class="card-lift rounded-2xl border border-slate-100 bg-white p-6 shadow-sm hover:border-rose-400 flex flex-col gap-4">
+          <div class="w-12 h-12 rounded-xl bg-rose-50 flex items-center justify-center text-2xl">📱</div>
+          <div>
+            <p class="text-xs font-bold uppercase tracking-widest text-rose-500 mb-1">Langkah 4</p>
+            <h3 class="text-base font-bold text-slate-900 leading-snug">Pemasaran Digital</h3>
+          </div>
+          <p class="text-sm text-slate-500 leading-relaxed">Manfaatkan algoritma organik TikTok dan Reels untuk menjangkau ribuan calon pembeli tanpa iklan berbayar. Konsistensi konten 3–5 kali per minggu lebih efektif daripada satu iklan mahal yang cepat terlupakan.</p>
+
+          <div class="border-t border-slate-100 pt-4 flex flex-col gap-2.5" aria-label="Daftar tugas Langkah 4">
+            <p class="text-xs font-semibold text-slate-400 uppercase tracking-wide mb-1">Progres Kamu</p>
+            <label class="checklist-item flex items-start gap-2.5 cursor-pointer group/check">
+              <input type="checkbox" class="pillar-check mt-0.5 w-4 h-4 rounded accent-rose-500 cursor-pointer shrink-0" data-key="p4-c1" aria-label="Buat akun bisnis di Instagram & WhatsApp" />
+              <span class="text-sm text-slate-600 group-has-[:checked]/check:line-through group-has-[:checked]/check:text-slate-400">Buat akun bisnis di Instagram &amp; WA</span>
+            </label>
+            <label class="checklist-item flex items-start gap-2.5 cursor-pointer group/check">
+              <input type="checkbox" class="pillar-check mt-0.5 w-4 h-4 rounded accent-rose-500 cursor-pointer shrink-0" data-key="p4-c2" aria-label="Upload 3 konten produk perdana" />
+              <span class="text-sm text-slate-600 group-has-[:checked]/check:line-through group-has-[:checked]/check:text-slate-400">Upload 3 konten produk perdana</span>
+            </label>
+            <label class="checklist-item flex items-start gap-2.5 cursor-pointer group/check">
+              <input type="checkbox" class="pillar-check mt-0.5 w-4 h-4 rounded accent-rose-500 cursor-pointer shrink-0" data-key="p4-c3" aria-label="Daftarkan toko di Shopee atau Tokopedia" />
+              <span class="text-sm text-slate-600 group-has-[:checked]/check:line-through group-has-[:checked]/check:text-slate-400">Daftarkan toko di Shopee / Tokopedia</span>
+            </label>
+            <div class="mt-1">
+              <div class="flex justify-between text-xs text-slate-400 mb-1">
+                <span>Progres</span>
+                <span class="progress-label font-semibold text-rose-500" data-pillar="4">0 / 3</span>
+              </div>
+              <div class="w-full bg-slate-100 rounded-full h-1.5">
+                <div class="progress-bar bg-rose-400 h-1.5 rounded-full transition-all duration-500" data-pillar="4" style="width:0%"></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ── Pilar 5 – Evaluasi Omset ── -->
+        <article class="card-lift rounded-2xl border border-slate-100 bg-white p-6 shadow-sm hover:border-brand-green flex flex-col gap-4">
+          <div class="w-12 h-12 rounded-xl bg-brand-green-light flex items-center justify-center text-2xl">📈</div>
+          <div>
+            <p class="text-xs font-bold uppercase tracking-widest text-brand-green mb-1">Langkah 5</p>
+            <h3 class="text-base font-bold text-slate-900 leading-snug">Evaluasi Omset</h3>
+          </div>
+          <p class="text-sm text-slate-500 leading-relaxed">Rutin cek sisa kas bulanan agar <span class="tooltip-term" data-term="profit">profit</span> bisa diputar kembali menjadi modal. Jangan tunggu akhir tahun — evaluasi mingguan kecil jauh lebih ampuh untuk mendeteksi masalah sejak dini.</p>
+
+          <div class="border-t border-slate-100 pt-4 flex flex-col gap-2.5" aria-label="Daftar tugas Langkah 5">
+            <p class="text-xs font-semibold text-slate-400 uppercase tracking-wide mb-1">Progres Kamu</p>
+            <label class="checklist-item flex items-start gap-2.5 cursor-pointer group/check">
+              <input type="checkbox" class="pillar-check mt-0.5 w-4 h-4 rounded accent-emerald-600 cursor-pointer shrink-0" data-key="p5-c1" aria-label="Rekap omset & laba mingguan pertama" />
+              <span class="text-sm text-slate-600 group-has-[:checked]/check:line-through group-has-[:checked]/check:text-slate-400">Rekap omset &amp; laba mingguan pertama</span>
+            </label>
+            <label class="checklist-item flex items-start gap-2.5 cursor-pointer group/check">
+              <input type="checkbox" class="pillar-check mt-0.5 w-4 h-4 rounded accent-emerald-600 cursor-pointer shrink-0" data-key="p5-c2" aria-label="Identifikasi produk terlaris bulan ini" />
+              <span class="text-sm text-slate-600 group-has-[:checked]/check:line-through group-has-[:checked]/check:text-slate-400">Identifikasi produk terlaris bulan ini</span>
+            </label>
+            <label class="checklist-item flex items-start gap-2.5 cursor-pointer group/check">
+              <input type="checkbox" class="pillar-check mt-0.5 w-4 h-4 rounded accent-emerald-600 cursor-pointer shrink-0" data-key="p5-c3" aria-label="Buat rencana pertumbuhan bulan depan" />
+              <span class="text-sm text-slate-600 group-has-[:checked]/check:line-through group-has-[:checked]/check:text-slate-400">Buat rencana pertumbuhan bulan depan</span>
+            </label>
+            <div class="mt-1">
+              <div class="flex justify-between text-xs text-slate-400 mb-1">
+                <span>Progres</span>
+                <span class="progress-label font-semibold text-brand-green" data-pillar="5">0 / 3</span>
+              </div>
+              <div class="w-full bg-slate-100 rounded-full h-1.5">
+                <div class="progress-bar bg-brand-green h-1.5 rounded-full transition-all duration-500" data-pillar="5" style="width:0%"></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =========================================================
+       BEP CALCULATOR SECTION
+  ========================================================= -->
+  <section id="kalkulator-bep" class="py-20 px-4 sm:px-6 lg:px-8 bg-slate-50">
+    <div class="max-w-3xl mx-auto">
+
+      <!-- Section header -->
+      <div class="text-center mb-10 space-y-3">
+        <span class="inline-flex items-center gap-2 rounded-full bg-amber-100 text-amber-600 text-xs font-semibold px-4 py-1.5 uppercase tracking-widest">
+          🧮 Kalkulator BISNIS5
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-black text-slate-900 leading-tight">
+          Kalkulator BEP &amp; Harga Jual
+        </h2>
+        <p class="text-slate-500 text-base leading-relaxed">
+          Masukkan data bisnismu dan temukan harga jual ideal serta titik balik modal (BEP) secara otomatis — tanpa rumus ribet.
+        </p>
+      </div>
+
+      <!-- Calculator card -->
+      <div class="rounded-3xl bg-white border border-slate-100 shadow-xl shadow-slate-100 overflow-hidden">
+
+        <!-- Card header -->
+        <div class="bg-gradient-to-r from-brand-blue to-brand-blue-dark px-6 py-5 flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center text-xl">🧮</div>
+          <div>
+            <h3 class="text-white font-bold text-base">Kalkulator BEP Interaktif</h3>
+            <p class="text-blue-200 text-xs">Hasil dihitung otomatis saat kamu mengisi data</p>
+          </div>
+        </div>
+
+        <div class="p-6 sm:p-8 space-y-6">
+
+          <!-- Input fields – 2 columns on sm+ -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+
+            <!-- Biaya Modal Per Unit -->
+            <div class="flex flex-col gap-1.5">
+              <label for="bep-modal" class="text-sm font-semibold text-slate-700">
+                💰 Biaya Modal Per Unit
+                <span class="ml-1 text-xs font-normal text-slate-400">(Rp)</span>
+              </label>
+              <div class="relative">
+                <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm font-medium pointer-events-none">Rp</span>
+                <input
+                  type="number"
+                  id="bep-modal"
+                  class="bep-input w-full rounded-xl border border-slate-200 bg-slate-50 pl-10 pr-4 py-3 text-slate-800 font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-brand-blue focus:border-transparent placeholder:text-slate-300"
+                  placeholder="Contoh: 15000"
+                  min="0"
+                  aria-describedby="bep-modal-hint"
+                />
+              </div>
+              <p id="bep-modal-hint" class="text-xs text-slate-400">Total biaya bahan baku + produksi per unit</p>
+            </div>
+
+            <!-- Biaya Operasional Bulanan -->
+            <div class="flex flex-col gap-1.5">
+              <label for="bep-opex" class="text-sm font-semibold text-slate-700">
+                🏠 Biaya Operasional Bulanan
+                <span class="ml-1 text-xs font-normal text-slate-400">(Rp)</span>
+              </label>
+              <div class="relative">
+                <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm font-medium pointer-events-none">Rp</span>
+                <input
+                  type="number"
+                  id="bep-opex"
+                  class="bep-input w-full rounded-xl border border-slate-200 bg-slate-50 pl-10 pr-4 py-3 text-slate-800 font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-brand-blue focus:border-transparent placeholder:text-slate-300"
+                  placeholder="Contoh: 500000"
+                  min="0"
+                  aria-describedby="bep-opex-hint"
+                />
+              </div>
+              <p id="bep-opex-hint" class="text-xs text-slate-400">Sewa, listrik, transportasi, gaji, dll.</p>
+            </div>
+
+            <!-- Target Keuntungan -->
+            <div class="flex flex-col gap-1.5">
+              <label for="bep-margin" class="text-sm font-semibold text-slate-700">
+                📈 Target Keuntungan
+                <span class="ml-1 text-xs font-normal text-slate-400">(%)</span>
+              </label>
+              <div class="relative">
+                <input
+                  type="number"
+                  id="bep-margin"
+                  class="bep-input w-full rounded-xl border border-slate-200 bg-slate-50 px-4 pr-10 py-3 text-slate-800 font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-brand-blue focus:border-transparent placeholder:text-slate-300"
+                  placeholder="Contoh: 30"
+                  min="1"
+                  max="999"
+                  aria-describedby="bep-margin-hint"
+                />
+                <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm font-medium pointer-events-none">%</span>
+              </div>
+              <p id="bep-margin-hint" class="text-xs text-slate-400">Persentase untung di atas biaya modal</p>
+            </div>
+
+            <!-- Estimasi Penjualan Per Bulan -->
+            <div class="flex flex-col gap-1.5">
+              <label for="bep-qty" class="text-sm font-semibold text-slate-700">
+                📦 Estimasi Penjualan / Bulan
+                <span class="ml-1 text-xs font-normal text-slate-400">(unit)</span>
+              </label>
+              <div class="relative">
+                <input
+                  type="number"
+                  id="bep-qty"
+                  class="bep-input w-full rounded-xl border border-slate-200 bg-slate-50 px-4 pr-12 py-3 text-slate-800 font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-brand-blue focus:border-transparent placeholder:text-slate-300"
+                  placeholder="Contoh: 100"
+                  min="1"
+                  aria-describedby="bep-qty-hint"
+                />
+                <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm font-medium pointer-events-none">unit</span>
+              </div>
+              <p id="bep-qty-hint" class="text-xs text-slate-400">Perkiraan berapa unit terjual per bulan</p>
+            </div>
+
+          </div>
+
+          <!-- ── RESULTS PANEL ── -->
+          <div id="bep-results" class="rounded-2xl bg-gradient-to-br from-slate-50 to-blue-50 border border-blue-100 p-5 sm:p-6 space-y-4" aria-live="polite" aria-label="Hasil kalkulasi BEP">
+
+            <!-- Placeholder state -->
+            <div id="bep-placeholder" class="flex flex-col items-center justify-center gap-3 py-6 text-center">
+              <div class="text-4xl select-none" aria-hidden="true">📊</div>
+              <p class="text-sm text-slate-400 font-medium">Isi data di atas untuk melihat<br />rekomendasi harga jual &amp; BEP kamu</p>
+            </div>
+
+            <!-- Computed results (hidden until inputs filled) -->
+            <div id="bep-output" class="hidden space-y-4">
+
+              <h4 class="text-sm font-bold text-slate-600 uppercase tracking-wide">Hasil Kalkulasi</h4>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+
+                <!-- Rekomendasi Harga Jual -->
+                <div class="rounded-xl bg-white border border-brand-blue/20 p-4 flex flex-col gap-1 shadow-sm">
+                  <p class="text-xs font-semibold text-brand-blue uppercase tracking-wide">🏷️ Rekomendasi Harga Jual</p>
+                  <p id="res-harga-jual" class="text-2xl font-black text-slate-900">—</p>
+                  <p class="text-xs text-slate-400">Harga modal + margin keuntungan</p>
+                </div>
+
+                <!-- Keuntungan Bersih Per Unit -->
+                <div class="rounded-xl bg-white border border-brand-green/20 p-4 flex flex-col gap-1 shadow-sm">
+                  <p class="text-xs font-semibold text-brand-green uppercase tracking-wide">✅ Keuntungan Bersih / Unit</p>
+                  <p id="res-untung-unit" class="text-2xl font-black text-slate-900">—</p>
+                  <p class="text-xs text-slate-400">Setelah dikurangi biaya modal</p>
+                </div>
+
+                <!-- Omset Bulanan -->
+                <div class="rounded-xl bg-white border border-violet-200 p-4 flex flex-col gap-1 shadow-sm">
+                  <p class="text-xs font-semibold text-violet-500 uppercase tracking-wide">💵 Estimasi Omset Bulanan</p>
+                  <p id="res-omset" class="text-2xl font-black text-slate-900">—</p>
+                  <p class="text-xs text-slate-400">Harga jual × estimasi penjualan</p>
+                </div>
+
+                <!-- Laba Bersih Bulanan -->
+                <div class="rounded-xl bg-white border border-amber-200 p-4 flex flex-col gap-1 shadow-sm">
+                  <p class="text-xs font-semibold text-amber-500 uppercase tracking-wide">🤑 Laba Bersih Bulanan</p>
+                  <p id="res-laba" class="text-2xl font-black text-slate-900">—</p>
+                  <p class="text-xs text-slate-400">Omset − modal − biaya operasional</p>
+                </div>
+
+              </div>
+
+              <!-- BEP units highlight -->
+              <div class="rounded-xl bg-gradient-to-r from-brand-blue to-brand-blue-dark p-4 flex items-center justify-between gap-4 flex-wrap shadow-md">
+                <div>
+                  <p class="text-blue-200 text-xs font-semibold uppercase tracking-wide">🎯 Titik Balik Modal (BEP)</p>
+                  <p class="text-white font-black text-xl mt-0.5"><span id="res-bep-unit">—</span> unit / bulan</p>
+                  <p class="text-blue-200 text-xs mt-0.5">Jumlah penjualan minimum agar tidak rugi</p>
+                </div>
+                <div id="bep-status-badge" class="shrink-0 rounded-full px-3 py-1.5 text-xs font-bold">—</div>
+              </div>
+
+              <!-- Profitability verdict -->
+              <div id="bep-verdict" class="rounded-xl p-4 text-sm font-medium leading-relaxed"></div>
+
+            </div>
+          </div>
+
+          <!-- Reset button -->
+          <div class="flex justify-end">
+            <button
+              type="button"
+              id="btn-bep-reset"
+              class="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white text-slate-500 text-sm font-medium px-4 py-2 hover:bg-slate-50 hover:text-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-blue"
+            >
+              🔄 Reset Kalkulator
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =========================================================
+       TEMPLATE STORE UMKM SECTION
+  ========================================================= -->
+  <section id="template-store" class="py-20 px-4 sm:px-6 lg:px-8 bg-slate-50">
+    <div class="max-w-6xl mx-auto">
+
+      <!-- Section header -->
+      <div class="text-center max-w-2xl mx-auto mb-14 space-y-3">
+        <span class="inline-flex items-center gap-2 rounded-full bg-brand-blue-light text-brand-blue text-xs font-semibold px-4 py-1.5 uppercase tracking-widest">
+          🛒 Template Store UMKM
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-black text-slate-900 leading-tight">
+          Unduh Template Gratis<br class="hidden sm:block" /> Siap Pakai
+        </h2>
+        <p class="text-slate-500 text-base leading-relaxed">
+          Semua aset tersedia gratis untuk membantu kamu menjalankan bisnis lebih profesional — dari pembukuan hingga skrip penjualan.
+        </p>
+      </div>
+
+      <!-- Template Cards Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- Card 1 -->
+        <div class="card-lift group rounded-2xl bg-white border border-slate-100 shadow-sm overflow-hidden flex flex-col">
+          <div class="h-36 bg-gradient-to-br from-emerald-50 to-teal-100 flex items-center justify-center text-5xl select-none" aria-hidden="true">📊</div>
+          <div class="p-5 flex flex-col gap-3 flex-1">
+            <div class="flex items-start justify-between gap-2">
+              <h3 class="font-bold text-slate-900 text-base leading-snug">Excel Pembukuan Sederhana</h3>
+              <span class="shrink-0 rounded-full bg-brand-green-light text-brand-green text-xs font-bold px-2 py-0.5">GRATIS</span>
+            </div>
+            <p class="text-sm text-slate-500 leading-relaxed flex-1">Template Excel siap pakai untuk mencatat pemasukan, pengeluaran, dan laba rugi UMKM harian.</p>
+            <div class="flex items-center gap-2 text-xs text-slate-400">
+              <span>📁 .xlsx</span>
+              <span>•</span>
+              <span>⬇ 2.340 unduhan</span>
+            </div>
+            <button type="button" class="w-full rounded-xl bg-brand-green-light text-brand-green font-semibold text-sm py-2.5 hover:bg-brand-green hover:text-white focus:outline-none focus:ring-4 focus:ring-green-200" aria-label="Unduh Excel Pembukuan Sederhana">
+              ⬇ Unduh Template
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="card-lift group rounded-2xl bg-white border border-slate-100 shadow-sm overflow-hidden flex flex-col">
+          <div class="h-36 bg-gradient-to-br from-sky-50 to-blue-100 flex items-center justify-center text-5xl select-none" aria-hidden="true">💬</div>
+          <div class="p-5 flex flex-col gap-3 flex-1">
+            <div class="flex items-start justify-between gap-2">
+              <h3 class="font-bold text-slate-900 text-base leading-snug">Script Pesan WhatsApp Jualan</h3>
+              <span class="shrink-0 rounded-full bg-brand-green-light text-brand-green text-xs font-bold px-2 py-0.5">GRATIS</span>
+            </div>
+            <p class="text-sm text-slate-500 leading-relaxed flex-1">Kumpulan skrip percakapan WhatsApp untuk follow-up pelanggan, penawaran produk, dan closing penjualan.</p>
+            <div class="flex items-center gap-2 text-xs text-slate-400">
+              <span>📁 .pdf</span>
+              <span>•</span>
+              <span>⬇ 5.120 unduhan</span>
+            </div>
+            <button type="button" class="w-full rounded-xl bg-brand-blue-light text-brand-blue font-semibold text-sm py-2.5 hover:bg-brand-blue hover:text-white focus:outline-none focus:ring-4 focus:ring-blue-200" aria-label="Unduh Script WhatsApp Jualan">
+              ⬇ Unduh Template
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="card-lift group rounded-2xl bg-white border border-slate-100 shadow-sm overflow-hidden flex flex-col">
+          <div class="h-36 bg-gradient-to-br from-violet-50 to-purple-100 flex items-center justify-center text-5xl select-none" aria-hidden="true">🗓️</div>
+          <div class="p-5 flex flex-col gap-3 flex-1">
+            <div class="flex items-start justify-between gap-2">
+              <h3 class="font-bold text-slate-900 text-base leading-snug">Kalender Konten Media Sosial</h3>
+              <span class="shrink-0 rounded-full bg-brand-green-light text-brand-green text-xs font-bold px-2 py-0.5">GRATIS</span>
+            </div>
+            <p class="text-sm text-slate-500 leading-relaxed flex-1">Rencanakan postingan Instagram, Facebook, dan TikTok selama 30 hari dengan template konten yang menarik.</p>
+            <div class="flex items-center gap-2 text-xs text-slate-400">
+              <span>📁 .xlsx</span>
+              <span>•</span>
+              <span>⬇ 1.890 unduhan</span>
+            </div>
+            <button type="button" class="w-full rounded-xl bg-violet-50 text-violet-600 font-semibold text-sm py-2.5 hover:bg-violet-600 hover:text-white focus:outline-none focus:ring-4 focus:ring-violet-200" aria-label="Unduh Kalender Konten Media Sosial">
+              ⬇ Unduh Template
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="card-lift group rounded-2xl bg-white border border-slate-100 shadow-sm overflow-hidden flex flex-col">
+          <div class="h-36 bg-gradient-to-br from-amber-50 to-orange-100 flex items-center justify-center text-5xl select-none" aria-hidden="true">🧾</div>
+          <div class="p-5 flex flex-col gap-3 flex-1">
+            <div class="flex items-start justify-between gap-2">
+              <h3 class="font-bold text-slate-900 text-base leading-snug">Template Invoice & Nota Digital</h3>
+              <span class="shrink-0 rounded-full bg-brand-green-light text-brand-green text-xs font-bold px-2 py-0.5">GRATIS</span>
+            </div>
+            <p class="text-sm text-slate-500 leading-relaxed flex-1">Buat invoice dan nota penjualan yang terlihat profesional dalam hitungan menit. Tersedia versi editable.</p>
+            <div class="flex items-center gap-2 text-xs text-slate-400">
+              <span>📁 .docx + .pdf</span>
+              <span>•</span>
+              <span>⬇ 3.670 unduhan</span>
+            </div>
+            <button type="button" class="w-full rounded-xl bg-amber-50 text-amber-600 font-semibold text-sm py-2.5 hover:bg-amber-500 hover:text-white focus:outline-none focus:ring-4 focus:ring-amber-200" aria-label="Unduh Template Invoice">
+              ⬇ Unduh Template
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="card-lift group rounded-2xl bg-white border border-slate-100 shadow-sm overflow-hidden flex flex-col">
+          <div class="h-36 bg-gradient-to-br from-rose-50 to-pink-100 flex items-center justify-center text-5xl select-none" aria-hidden="true">💰</div>
+          <div class="p-5 flex flex-col gap-3 flex-1">
+            <div class="flex items-start justify-between gap-2">
+              <h3 class="font-bold text-slate-900 text-base leading-snug">Kalkulator BEP & Harga Jual</h3>
+              <span class="shrink-0 rounded-full bg-brand-green-light text-brand-green text-xs font-bold px-2 py-0.5">GRATIS</span>
+            </div>
+            <p class="text-sm text-slate-500 leading-relaxed flex-1">Hitung Break Even Point dan tentukan harga jual optimal agar bisnismu selalu untung secara otomatis.</p>
+            <div class="flex items-center gap-2 text-xs text-slate-400">
+              <span>📁 .xlsx</span>
+              <span>•</span>
+              <span>⬇ 4.210 unduhan</span>
+            </div>
+            <button type="button" class="w-full rounded-xl bg-rose-50 text-rose-600 font-semibold text-sm py-2.5 hover:bg-rose-500 hover:text-white focus:outline-none focus:ring-4 focus:ring-rose-200" aria-label="Unduh Kalkulator BEP">
+              ⬇ Unduh Template
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 6 – CTA Card -->
+        <div class="rounded-2xl bg-gradient-to-br from-brand-blue to-brand-blue-dark p-6 flex flex-col items-center justify-center text-center gap-4 shadow-lg shadow-blue-200 min-h-[260px]">
+          <div class="text-4xl select-none" aria-hidden="true">🎁</div>
+          <h3 class="font-black text-white text-lg leading-snug">Lebih Banyak Template<br />Segera Hadir!</h3>
+          <p class="text-blue-100 text-sm leading-relaxed">Bergabung ke komunitas kami dan dapatkan notifikasi saat template baru tersedia.</p>
+          <a href="#komunitas" class="inline-flex items-center gap-2 rounded-xl bg-white text-brand-blue font-bold text-sm px-5 py-2.5 hover:bg-blue-50 focus:outline-none focus:ring-4 focus:ring-blue-300 shadow">
+            🔔 Gabung Komunitas
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =========================================================
+       COMMUNITY BANNER
+  ========================================================= -->
+  <section id="komunitas" class="py-16 px-4 sm:px-6 lg:px-8 bg-white">
+    <div class="max-w-4xl mx-auto">
+      <div class="rounded-3xl bg-gradient-to-br from-emerald-500 to-teal-600 p-8 sm:p-12 text-center shadow-xl shadow-emerald-100 relative overflow-hidden">
+        <!-- Decorative circles -->
+        <div class="absolute -top-12 -right-12 w-48 h-48 rounded-full bg-white/10 pointer-events-none"></div>
+        <div class="absolute -bottom-12 -left-12 w-48 h-48 rounded-full bg-white/10 pointer-events-none"></div>
+
+        <div class="relative z-10 space-y-5">
+          <div class="text-5xl select-none" aria-hidden="true">🤝</div>
+          <h2 class="text-2xl sm:text-3xl font-black text-white leading-tight">
+            Bergabunglah dengan<br class="hidden sm:block" /> Ribuan Pebisnis Indonesia
+          </h2>
+          <p class="text-emerald-100 text-base sm:text-lg leading-relaxed max-w-xl mx-auto">
+            Diskusikan tantangan bisnis, bagikan pengalaman, dan tumbuh bersama komunitas UMKM yang suportif dan aktif.
+          </p>
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <a
+              href="#"
+              class="inline-flex items-center gap-2 rounded-2xl bg-white text-brand-green font-bold text-base px-7 py-3.5 hover:bg-emerald-50 focus:outline-none focus:ring-4 focus:ring-white/50 shadow-lg"
+              aria-label="Gabung komunitas WhatsApp"
+            >
+              💬 Gabung Grup WhatsApp
+            </a>
+            <a
+              href="#"
+              class="inline-flex items-center gap-2 rounded-2xl border-2 border-white/60 text-white font-semibold text-base px-7 py-3.5 hover:bg-white/20 focus:outline-none focus:ring-4 focus:ring-white/50"
+              aria-label="Ikuti di Telegram"
+            >
+              ✈️ Ikuti di Telegram
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =========================================================
+       FOOTER
+  ========================================================= -->
+  <footer class="bg-slate-900 text-slate-400 py-10 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-6xl mx-auto">
+
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-6">
+
+        <!-- Brand -->
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-brand-blue to-brand-green flex items-center justify-center">
+            <span class="text-white font-black text-xs">B5</span>
+          </div>
+          <span class="text-white font-black text-lg tracking-tight">
+            BISNIS<span class="text-brand-blue">5</span>
+          </span>
+        </div>
+
+        <!-- Nav links -->
+        <nav aria-label="Tautan footer" class="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm">
+          <a href="#lima-langkah" class="hover:text-white focus:outline-none focus:text-white">5 Langkah</a>
+          <a href="#template-store" class="hover:text-white focus:outline-none focus:text-white">Template UMKM</a>
+          <a href="#komunitas" class="hover:text-white focus:outline-none focus:text-white">Komunitas</a>
+          <a href="#" class="hover:text-white focus:outline-none focus:text-white">Tentang Kami</a>
+        </nav>
+
+        <!-- Badge -->
+        <span class="inline-flex items-center gap-1.5 rounded-full border border-slate-700 bg-slate-800 px-3 py-1.5 text-xs font-medium">
+          <span class="w-1.5 h-1.5 rounded-full bg-brand-green animate-pulse"></span>
+          100% Gratis &amp; Tanpa Login
+        </span>
+
+      </div>
+
+      <hr class="my-8 border-slate-800" />
+
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-600">
+        <p>© 2024 BISNIS5. Dibuat dengan ❤️ untuk para pebisnis Indonesia.</p>
+        <p>Platform edukasi bisnis &amp; UMKM — Gratis selamanya.</p>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- Tooltip singleton element -->
+  <div id="bisnis5-tooltip" role="tooltip" aria-hidden="true">
+    <div class="tt-arrow"></div>
+    <div class="tt-inner">
+      <span class="tt-term" id="tt-term-label"></span>
+      <span id="tt-body"></span>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       JAVASCRIPT – All interactive logic
+  ========================================================= -->
+  <script>
+  /* ================================================================
+     1. RANDOM BUSINESS IDEA GENERATOR
+  ================================================================ */
+  const DAFTAR_IDE_BISNIS = [
+    {
+      judul: "Es Puding Lumer Kemasan Botol",
+      deskripsi: "Target anak kos & mahasiswa via WhatsApp. Modal awal ± Rp 150rb, jual Rp 8rb/botol.",
+      ikon: "🍮",
+      modal: "Rendah",
+    },
+    {
+      judul: "Thrift Clothing Dikurasi di Instagram",
+      deskripsi: "Beli pakaian bekas pilihan, foto estetik, jual via IG & Shopee. Margin bisa 100–300%.",
+      ikon: "👗",
+      modal: "Rendah",
+    },
+    {
+      judul: "Jasa Desain Konten Medsos untuk UMKM",
+      deskripsi: "Gunakan Canva. Target warung & toko lokal yang butuh konten IG. Mulai Rp 50rb/post.",
+      ikon: "🎨",
+      modal: "Nol",
+    },
+    {
+      judul: "Frozen Food Homemade (Dimsum/Siomay)",
+      deskripsi: "Produksi di dapur sendiri, jual via WhatsApp Group & Tokopedia. Tahan 1–2 minggu di freezer.",
+      ikon: "🥟",
+      modal: "Rendah",
+    },
+    {
+      judul: "Dropship Produk Skincare Lokal",
+      deskripsi: "Tanpa stok barang. Daftar jadi reseller brand lokal, pasarkan lewat TikTok & IG.",
+      ikon: "✨",
+      modal: "Nol",
+    },
+    {
+      judul: "Laundry Kiloan Rumahan",
+      deskripsi: "Layani kos-kosan di sekitar rumah. Modal mesin cuci & setrika. Tarif Rp 6–8rb/kg.",
+      ikon: "🧺",
+      modal: "Sedang",
+    },
+    {
+      judul: "Minuman Kekinian (Teh Susu / Boba)",
+      deskripsi: "Buka gerai kecil atau online order. Target mahasiswa. Harga jual Rp 8–15rb/cup.",
+      ikon: "🧋",
+      modal: "Rendah",
+    },
+    {
+      judul: "Jasa Print & Fotokopi Keliling",
+      deskripsi: "Printer portable + motor, layani area kampus & perkantoran. Order via WA, antar ke lokasi.",
+      ikon: "🖨️",
+      modal: "Sedang",
+    },
+    {
+      judul: "Hampers & Parsel Custom",
+      deskripsi: "Susun hampers dari produk UMKM lokal, jual saat Lebaran/Natal/Tahun Baru. Margin besar.",
+      ikon: "🎁",
+      modal: "Rendah",
+    },
+    {
+      judul: "Bimbingan Belajar Online via Zoom",
+      deskripsi: "Ajar mata pelajaran SD–SMA. Tarif Rp 50–150rb/sesi. Promosi di grup WA orang tua.",
+      ikon: "📚",
+      modal: "Nol",
+    },
+    {
+      judul: "Reseller Pulsa & Paket Data",
+      deskripsi: "Daftar agen pulsa, jual ke tetangga & komunitas. Margin tipis tapi volume besar.",
+      ikon: "📱",
+      modal: "Nol",
+    },
+    {
+      judul: "Jasa Titip (Jastip) Produk Luar Negeri",
+      deskripsi: "Tawarkan jasa beli barang dari luar negeri. Charge jasa Rp 50–100rb/item.",
+      ikon: "✈️",
+      modal: "Nol",
+    },
+    {
+      judul: "Kue Kering & Snack Kemasan",
+      deskripsi: "Produksi di rumah, kemasan menarik, jual via IG & Tokopedia. Ramai saat musim lebaran.",
+      ikon: "🍪",
+      modal: "Rendah",
+    },
+    {
+      judul: "Jasa Edit Video TikTok & Reels",
+      deskripsi: "Gunakan CapCut di HP. Tawarkan ke UMKM & content creator. Mulai Rp 30–75rb/video.",
+      ikon: "🎬",
+      modal: "Nol",
+    },
+    {
+      judul: "Tanaman Hias Mini dalam Pot",
+      deskripsi: "Beli bibit murah, pot kecil, jual via Shopee. Tren tanaman hias masih tinggi.",
+      ikon: "🌿",
+      modal: "Rendah",
+    },
+  ];
+
+  const btnIdeAcak    = document.getElementById('btn-ide-acak');
+  const btnAcakLabel  = document.getElementById('btn-ide-acak-label');
+  const inputIdeUser  = document.getElementById('input-ide-user');
+  const charCounter   = document.getElementById('char-counter');
+  const ideResultEl   = document.getElementById('ide-result');
+  const aiResultEl    = document.getElementById('ai-result');
+  const btnKonsultasi = document.getElementById('btn-konsultasi-ai');
+  const btnAiReset    = document.getElementById('btn-ai-reset');
+  let   ideSebelumnya = -1;
+
+  // ── Character counter ──
+  inputIdeUser.addEventListener('input', function () {
+    charCounter.textContent = inputIdeUser.value.length;
+  });
+
+  // ── Helper: animate a card in ──
+  function animasiMuncul(el) {
+    el.classList.remove('hidden');
+    el.style.opacity   = '0';
+    el.style.transform = 'translateY(10px)';
+    requestAnimationFrame(function () {
+      el.style.transition = 'opacity 0.35s ease, transform 0.35s ease';
+      el.style.opacity    = '1';
+      el.style.transform  = 'translateY(0)';
+    });
+  }
+
+  // ── Random idea button ──
+  btnIdeAcak.addEventListener('click', function () {
+    var acak;
+    do { acak = Math.floor(Math.random() * DAFTAR_IDE_BISNIS.length); }
+    while (acak === ideSebelumnya && DAFTAR_IDE_BISNIS.length > 1);
+    ideSebelumnya = acak;
+
+    var ide = DAFTAR_IDE_BISNIS[acak];
+
+    // Fill the input field so user can then click "Konsultasi AI" too
+    inputIdeUser.value        = ide.judul;
+    charCounter.textContent   = ide.judul.length;
+
+    // Update idea card
+    ideResultEl.querySelector('#ide-ikon').textContent      = ide.ikon;
+    ideResultEl.querySelector('#ide-judul').textContent     = ide.judul;
+    ideResultEl.querySelector('#ide-deskripsi').textContent = ide.deskripsi;
+
+    var badge = ideResultEl.querySelector('#ide-modal-badge');
+    badge.textContent = 'Modal: ' + ide.modal;
+    badge.className   = 'rounded-full text-xs font-bold px-2.5 py-0.5 ' +
+      (ide.modal === 'Nol'    ? 'bg-emerald-500 text-white' :
+       ide.modal === 'Rendah' ? 'bg-amber-400 text-white'   :
+                                'bg-rose-400 text-white');
+
+    // Button bounce
+    btnAcakLabel.textContent = '🎲 Ide Lain!';
+    btnIdeAcak.classList.add('scale-95');
+    setTimeout(function () { btnIdeAcak.classList.remove('scale-95'); }, 150);
+
+    // Hide AI result, show idea card
+    aiResultEl.classList.add('hidden');
+    animasiMuncul(ideResultEl);
+    ideResultEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+
+
+  /* ================================================================
+     1b. AI CONSULTATION ENGINE
+  ================================================================ */
+
+  /**
+   * Keyword taxonomy — maps topic keys to arrays of trigger words.
+   * Each entry drives kelebihan, tantangan, and langkah pertama copy.
+   */
+  var AI_TOPIK = {
+    makanan: {
+      kata: ['makanan','makan','food','kue','roti','snack','jajanan','camilan','gorengan','nasi','mie','mie','bakso','sate','rendang','soto','martabak','dimsum','siomay','batagor','cireng','bala-bala','risoles','donat','brownies','puding','es','minuman','kopi','teh','boba','juice','jus','smoothie','frozen','lauk','katering','catering','warung','kantin'],
+      kelebihan: [
+        'Permintaan makanan & minuman bersifat <strong>harian dan berulang</strong> — pelanggan yang puas akan kembali beli tanpa perlu promosi ekstra.',
+        'Modal awal bisa sangat kecil karena bisa dimulai dari dapur rumah sendiri dengan peralatan yang sudah ada.',
+        'Mudah dipasarkan lewat foto produk di Instagram dan WhatsApp tanpa kebutuhan toko fisik.',
+      ],
+      tantangan: [
+        '<strong>Masa simpan pendek</strong> — produk harus habis terjual hari itu atau keesokan harinya, sehingga manajemen produksi harus sangat presisi.',
+        'Persaingan sangat tinggi karena banyak pelaku di kategori ini. Diferensiasi rasa dan kemasan jadi kunci utama.',
+        'Izin PIRT (Pangan Industri Rumah Tangga) dari Dinas Kesehatan diperlukan untuk menjual secara komersial dalam jangka panjang.',
+      ],
+      langkah: 'Mulai dari <strong>Langkah 1 (Validasi Ide)</strong>: masak 10–20 porsi sampel dan bagikan gratis ke tetangga atau teman kantor. Kumpulkan feedback soal rasa, harga yang bersedia mereka bayar, dan frekuensi beli. Jika 7 dari 10 orang bilang "mau beli lagi", ide ini layak dilanjutkan ke produksi kecil.',
+    },
+    fashion: {
+      kata: ['baju','kaos','kemeja','celana','rok','gamis','hijab','fashion','pakaian','clothing','thrift','preloved','baju bekas','distro','jersey','seragam','tas','sepatu','sandal','aksesori','gelang','kalung','cincin','dompet'],
+      kelebihan: [
+        'Kategori fashion memiliki <strong>margin yang tinggi</strong> — terutama untuk produk custom atau thrift yang dikurasi dengan baik.',
+        'Foto produk yang estetik di Instagram & TikTok bisa viral secara organik, menghasilkan ribuan tayangan tanpa biaya iklan.',
+        'Model dropship memungkinkan kamu memulai tanpa menyimpan stok sama sekali, sehingga risiko modal awal sangat rendah.',
+      ],
+      tantangan: [
+        '<strong>Tren cepat berubah</strong> — stok yang tidak laku bisa menumpuk dan modal mengendap jika kamu tidak jeli membaca pasar.',
+        'Persaingan di marketplace (Shopee, Tokopedia) sangat ketat. Kamu butuh keunikan visual dan niche yang jelas agar tidak tenggelam.',
+        'Ukuran dan ekspektasi warna yang berbeda dari foto sering menjadi sumber komplain pelanggan.',
+      ],
+      langkah: 'Lakukan <strong>Langkah 1 (Validasi Ide)</strong> dengan cara yang praktis: foto 5–10 item produk dengan baik, posting di IG Story atau status WA, dan tanyakan langsung "siapa yang mau beli di harga X?". Jika ada 5+ orang berminat nyata, lanjutkan dengan modal kecil dan skala bertahap.',
+    },
+    digital: {
+      kata: ['desain','design','logo','konten','content','sosmed','social media','video','editing','edit','foto','fotografi','website','web','aplikasi','app','jasa','freelance','digital','marketing','iklan','ads','copywriting','seo','branding','podcast','youtube','tiktok','instagram','reels'],
+      kelebihan: [
+        '<strong>Modal hampir nol</strong> — kamu hanya butuh smartphone atau laptop yang sudah dimiliki, plus koneksi internet.',
+        'Bisa dikerjakan dari rumah kapan saja dan mudah di-scale-up dengan menerima lebih banyak klien atau merekrut mitra freelance.',
+        'Permintaan jasa digital dari pelaku UMKM terus meningkat seiring digitalisasi bisnis yang masif di Indonesia.',
+      ],
+      tantangan: [
+        'Membangun <strong>portofolio awal</strong> adalah tantangan utama — klien pertama sulit didapat jika belum ada karya yang bisa diperlihatkan.',
+        'Harga mudah ditekan oleh pasar karena banyak freelancer pemula yang menawarkan harga sangat murah.',
+        'Manajemen waktu dan klien yang ekspektatif bisa menjadi burnout jika tidak ada batasan yang jelas dari awal.',
+      ],
+      langkah: 'Buat 3–5 karya portofolio <em>pro bono</em> untuk teman atau UMKM di lingkungan sekitar, lalu dokumentasikan hasilnya dengan rapi. Upload ke Canva Portfolio, Behance, atau LinkedIn. Setelah ada portofolio nyata, pasang tarif dan mulai promosi di grup Facebook lokal dan komunitas UMKM.',
+    },
+    pendidikan: {
+      kata: ['les','bimbel','bimbingan belajar','mengajar','guru','kursus','pelatihan','training','workshop','belajar','edukasi','pendidikan','tutor','privat','bahasa','inggris','matematika','coding','program','skill'],
+      kelebihan: [
+        'Permintaan jasa pendidikan informal terus tumbuh, terutama untuk les online yang bisa menjangkau murid dari seluruh Indonesia.',
+        '<strong>Modal nol</strong> jika dilakukan secara online lewat Zoom/Meet — tidak butuh ruangan fisik maupun buku cetak.',
+        'Kepercayaan orang tua bisa dibangun cepat lewat hasil nyata murid — testimoni satu murid berprestasi bisa menghasilkan puluhan referral.',
+      ],
+      tantangan: [
+        'Retensi murid bisa rendah, terutama menjelang liburan sekolah atau setelah ujian selesai — pendapatan berfluktuasi musiman.',
+        'Dibutuhkan <strong>kompetensi dan kesabaran ekstra</strong> untuk menjelaskan materi kepada anak yang belum memahami konsep dasar.',
+        'Sertifikasi pengajar bisa menjadi hambatan jika menarget segmen pasar yang lebih premium.',
+      ],
+      langkah: 'Mulai dengan <strong>1–3 murid dari lingkungan terdekat</strong> secara gratis atau biaya nominal selama 1 bulan. Dokumentasikan perkembangan mereka (nilai naik, PR selesai, dll.) lalu minta testimonial tertulis dari orang tua. Testimonial ini adalah aset pemasaran terkuat yang kamu punya.',
+    },
+    jasa: {
+      kata: ['jasa','laundry','cuci','setrika','bersih','cleaning','servis','reparasi','perbaikan','ojek','antar','kurir','titip','jastip','tukang','bengkel','salon','potong','rambut','kecantikan','spa','pijat','refleksi','cat','renovasi','print','cetak','fotocopy'],
+      kelebihan: [
+        'Bisnis jasa seringkali memiliki <strong>biaya operasional lebih rendah</strong> dibandingkan bisnis produk karena tidak perlu menyimpan stok barang.',
+        'Loyalitas pelanggan jasa yang puas sangat tinggi — mereka cenderung kembali dan merekomendasikan ke tetangga secara word-of-mouth.',
+        'Permintaan bersifat lokal dan berulang, sehingga kamu bisa membangun basis pelanggan tetap di area sekitar tempat tinggal.',
+      ],
+      tantangan: [
+        '<strong>Waktu kamu adalah produknya</strong> — kapasitas terbatas pada jam kerja kamu sehingga pendapatan sulit di-scale tanpa merekrut orang lain.',
+        'Standar kualitas pelayanan harus konsisten setiap saat — satu pengalaman buruk bisa merusak reputasi yang dibangun bertahun-tahun.',
+        'Mendapatkan kepercayaan pelanggan pertama membutuhkan waktu, terutama untuk jasa yang masuk ke rumah orang.',
+      ],
+      langkah: 'Tentukan <strong>radius layanan</strong> yang realistis (contoh: 5 km dari rumah), buat price list yang jelas, lalu bagikan flyer digital di grup RT/RW WhatsApp dan Facebook Marketplace setempat. Tawarkan diskon khusus untuk 10 pelanggan pertama demi membangun review positif.',
+    },
+    reseller: {
+      kata: ['reseller','dropship','dropshipping','agen','distributor','jual lagi','kulakan','grosir','supplier','modal kecil','tanpa stok'],
+      kelebihan: [
+        '<strong>Tidak butuh modal produksi</strong> — kamu hanya perlu modal untuk membeli stok yang sudah terjual (pre-order) atau tanpa stok sama sekali jika sistem dropship.',
+        'Risiko sangat rendah di awal karena kamu tidak perlu membangun produk dari nol — cukup fokus pada pemasaran dan layanan pelanggan.',
+        'Bisa langsung mulai hari ini dengan mendaftarkan diri ke ribuan brand lokal yang membuka program reseller.',
+      ],
+      tantangan: [
+        '<strong>Margin keuntungan lebih tipis</strong> dibanding produk sendiri, dan sangat bergantung pada harga yang ditetapkan supplier.',
+        'Kamu tidak punya kendali atas kualitas produk dan kecepatan pengiriman, sehingga komplain pelanggan tetap berpotensi terjadi.',
+        'Persaingan antar sesama reseller sangat ketat karena semua menjual produk yang sama persis.',
+      ],
+      langkah: 'Pilih <strong>1 brand supplier</strong> yang punya reputasi baik dan sistem reseller yang jelas. Beli 1–2 produk untuk kamu coba sendiri sebelum menjual — ini penting agar kamu bisa memberi ulasan jujur dan meyakinkan calon pembeli dengan pengetahuan produk yang nyata.',
+    },
+    default: {
+      kelebihan: [
+        'Ide yang spesifik menunjukkan kamu sudah punya <strong>gambaran pasar yang jelas</strong> — itu adalah modal awal yang sangat berharga.',
+        'Bisnis yang dimulai dari passion atau pengetahuan personal memiliki peluang bertahan lebih tinggi karena kamu tidak mudah menyerah saat menghadapi tantangan.',
+        'Di era digital, hampir semua jenis bisnis bisa dipasarkan secara online tanpa biaya iklan besar jika strategi kontennya tepat.',
+      ],
+      tantangan: [
+        'Validasi pasar adalah tantangan pertama yang harus dijawab: <strong>apakah orang benar-benar mau membayar</strong> untuk apa yang kamu tawarkan?',
+        'Manajemen keuangan yang buruk — terutama tidak memisahkan uang pribadi dan uang bisnis — adalah penyebab utama kegagalan UMKM di tahun pertama.',
+        'Konsistensi pemasaran: banyak bisnis gagal bukan karena produknya buruk, tapi karena tidak cukup dikenal oleh target pasar yang tepat.',
+      ],
+      langkah: 'Terapkan <strong>Langkah 1 BISNIS5 (Validasi Ide)</strong> sebelum mengeluarkan modal: buat 5–10 sampel atau deskripsi produk, tawarkan ke 10 orang yang kamu kenal di target pasar, dan dengarkan feedback mereka. Baru setelah ada minimal 3 komitmen pembelian nyata, mulai produksi atau pengadaan barang.',
+    },
+  };
+
+  /**
+   * Detect topic category from user input text.
+   * Returns the key for AI_TOPIK.
+   */
+  function deteksiTopik(teks) {
+    var lower = teks.toLowerCase();
+    var skor  = {};
+    var keys  = Object.keys(AI_TOPIK).filter(function(k) { return k !== 'default'; });
+
+    keys.forEach(function(key) {
+      skor[key] = 0;
+      AI_TOPIK[key].kata.forEach(function(kata) {
+        if (lower.indexOf(kata) !== -1) skor[key]++;
+      });
+    });
+
+    // Find the category with the highest match score
+    var topik = 'default';
+    var max   = 0;
+    keys.forEach(function(key) {
+      if (skor[key] > max) { max = skor[key]; topik = key; }
+    });
+    return topik;
+  }
+
+  /**
+   * Build an <li> element with a bullet dot.
+   */
+  function buatBullet(html, warnaDot) {
+    var li = document.createElement('li');
+    li.className = 'flex items-start gap-2';
+    li.innerHTML =
+      '<span class="mt-1 w-1.5 h-1.5 rounded-full ' + warnaDot + ' shrink-0 flex-none"></span>' +
+      '<span>' + html + '</span>';
+    return li;
+  }
+
+  /**
+   * Simulate a typing delay, then populate and reveal the AI result card.
+   */
+  function tampilkanHasilAI(ideBisnis) {
+    var topikKey = deteksiTopik(ideBisnis);
+    var data     = AI_TOPIK[topikKey];
+
+    // Show loading state on button
+    btnKonsultasi.disabled    = true;
+    btnKonsultasi.innerHTML   =
+      '<span class="inline-block w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" aria-hidden="true"></span>' +
+      '<span>Menganalisis...</span>';
+
+    // Hide previous results
+    aiResultEl.classList.add('hidden');
+    ideResultEl.classList.add('hidden');
+
+    setTimeout(function () {
+
+      // Title in header
+      document.getElementById('ai-result-title').textContent =
+        '"' + (ideBisnis.length > 40 ? ideBisnis.substring(0, 40) + '…' : ideBisnis) + '"';
+
+      // Kelebihan list
+      var listKelebihan = document.getElementById('ai-kelebihan');
+      listKelebihan.innerHTML = '';
+      data.kelebihan.forEach(function(item) {
+        listKelebihan.appendChild(buatBullet(item, 'bg-emerald-500'));
+      });
+
+      // Tantangan list
+      var listTantangan = document.getElementById('ai-tantangan');
+      listTantangan.innerHTML = '';
+      data.tantangan.forEach(function(item) {
+        listTantangan.appendChild(buatBullet(item, 'bg-amber-500'));
+      });
+
+      // Langkah pertama
+      document.getElementById('ai-langkah').innerHTML = data.langkah;
+
+      // Restore button
+      btnKonsultasi.disabled  = false;
+      btnKonsultasi.innerHTML =
+        '<span class="text-base" aria-hidden="true">🤖</span>' +
+        'Konsultasi dengan AI';
+
+      // Animate result card in
+      animasiMuncul(aiResultEl);
+      aiResultEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+    }, 900); // simulate thinking delay
+  }
+
+  // ── Konsultasi button ──
+  btnKonsultasi.addEventListener('click', function () {
+    var ide = inputIdeUser.value.trim();
+    if (!ide) {
+      // Shake the input to signal "please type something"
+      inputIdeUser.classList.add('border-rose-400', 'ring-2', 'ring-rose-200');
+      inputIdeUser.placeholder = '⚠️ Tulis dulu ide bisnismu sebelum konsultasi!';
+      inputIdeUser.focus();
+      setTimeout(function () {
+        inputIdeUser.classList.remove('border-rose-400', 'ring-2', 'ring-rose-200');
+        inputIdeUser.placeholder = 'Ketik ide bisnismu di sini... (Contoh: Jualan Es Puding Lumer)';
+      }, 2500);
+      return;
+    }
+    tampilkanHasilAI(ide);
+  });
+
+  // ── Enter key in input ──
+  inputIdeUser.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { btnKonsultasi.click(); }
+  });
+
+  // ── Analisis Ulang button ──
+  btnAiReset.addEventListener('click', function () {
+    var ide = inputIdeUser.value.trim();
+    if (ide) {
+      tampilkanHasilAI(ide);
+    } else {
+      aiResultEl.classList.add('hidden');
+      inputIdeUser.focus();
+    }
+  });
+
+
+  /* ================================================================
+     2. BEP CALCULATOR
+  ================================================================ */
+  const bepInputs   = document.querySelectorAll('.bep-input');
+  const bepOutput   = document.getElementById('bep-output');
+  const bepPlaceholder = document.getElementById('bep-placeholder');
+  const btnBepReset = document.getElementById('btn-bep-reset');
+
+  /**
+   * Format angka ke Rupiah: 25000 → "Rp 25.000"
+   */
+  function formatRupiah(angka) {
+    return 'Rp ' + Math.round(angka).toLocaleString('id-ID');
+  }
+
+  function hitungBEP() {
+    const modal  = parseFloat(document.getElementById('bep-modal').value)  || 0;
+    const opex   = parseFloat(document.getElementById('bep-opex').value)   || 0;
+    const margin = parseFloat(document.getElementById('bep-margin').value) || 0;
+    const qty    = parseFloat(document.getElementById('bep-qty').value)    || 0;
+
+    // Butuh minimal modal & margin untuk menghitung
+    if (modal <= 0 || margin <= 0) {
+      bepPlaceholder.classList.remove('hidden');
+      bepOutput.classList.add('hidden');
+      return;
+    }
+
+    // ── Kalkulasi ──
+    const hargaJual      = modal * (1 + margin / 100);
+    const untungPerUnit  = hargaJual - modal;
+    const omsetBulanan   = hargaJual * qty;
+    const totalModalBln  = modal * qty;
+    const labaBersih     = omsetBulanan - totalModalBln - opex;
+
+    // BEP = biaya tetap (opex) ÷ keuntungan per unit
+    // Jika opex = 0, BEP = 0 (tidak ada biaya tetap)
+    const bepUnit = untungPerUnit > 0
+      ? Math.ceil(opex / untungPerUnit)
+      : 0;
+
+    // ── Tampilkan hasil ──
+    document.getElementById('res-harga-jual').textContent  = formatRupiah(hargaJual);
+    document.getElementById('res-untung-unit').textContent = formatRupiah(untungPerUnit);
+    document.getElementById('res-omset').textContent       = qty > 0 ? formatRupiah(omsetBulanan) : '— (isi estimasi penjualan)';
+    document.getElementById('res-laba').textContent        = qty > 0 ? formatRupiah(labaBersih)   : '— (isi estimasi penjualan)';
+    document.getElementById('res-bep-unit').textContent    = bepUnit > 0 ? bepUnit.toLocaleString('id-ID') : '0';
+
+    // Status badge BEP
+    const badgeEl  = document.getElementById('bep-status-badge');
+    const verdictEl = document.getElementById('bep-verdict');
+
+    if (qty > 0) {
+      if (qty >= bepUnit) {
+        badgeEl.textContent  = '✅ Target Tercapai';
+        badgeEl.className    = 'shrink-0 rounded-full px-3 py-1.5 text-xs font-bold bg-emerald-400 text-white';
+        verdictEl.className  = 'rounded-xl p-4 text-sm font-medium leading-relaxed bg-emerald-50 text-emerald-800 border border-emerald-200';
+        verdictEl.innerHTML  = `<strong>🎉 Selamat!</strong> Dengan target penjualan <strong>${qty.toLocaleString('id-ID')} unit</strong>, kamu sudah melewati titik BEP (${bepUnit.toLocaleString('id-ID')} unit). Estimasi laba bersih kamu adalah <strong>${formatRupiah(labaBersih)}</strong> per bulan. Bisnis ini layak dijalankan!`;
+      } else {
+        const selisih = bepUnit - qty;
+        badgeEl.textContent  = '⚠️ Di Bawah BEP';
+        badgeEl.className    = 'shrink-0 rounded-full px-3 py-1.5 text-xs font-bold bg-amber-400 text-white';
+        verdictEl.className  = 'rounded-xl p-4 text-sm font-medium leading-relaxed bg-amber-50 text-amber-800 border border-amber-200';
+        verdictEl.innerHTML  = `<strong>⚠️ Perhatian!</strong> Target penjualanmu (<strong>${qty.toLocaleString('id-ID')} unit</strong>) masih <strong>${selisih.toLocaleString('id-ID')} unit</strong> di bawah titik BEP. Coba naikkan target penjualan, kurangi biaya operasional, atau tingkatkan margin keuntungan.`;
+      }
+    } else {
+      badgeEl.textContent = '— Isi Estimasi';
+      badgeEl.className   = 'shrink-0 rounded-full px-3 py-1.5 text-xs font-bold bg-white/30 text-white';
+      verdictEl.className = 'hidden';
+    }
+
+    bepPlaceholder.classList.add('hidden');
+    bepOutput.classList.remove('hidden');
+  }
+
+  bepInputs.forEach(inp => inp.addEventListener('input', hitungBEP));
+
+  btnBepReset.addEventListener('click', function () {
+    bepInputs.forEach(inp => { inp.value = ''; });
+    bepPlaceholder.classList.remove('hidden');
+    bepOutput.classList.add('hidden');
+  });
+
+
+  /* ================================================================
+     3. PROGRESS TRACKER WITH LOCALSTORAGE
+  ================================================================ */
+
+  // Mapping pilar → jumlah checkbox
+  const TOTAL_PER_PILAR = 3;
+
+  /**
+   * Membaca semua status checkbox dari localStorage dan
+   * menyinkronkannya ke DOM saat halaman dimuat.
+   */
+  function muatProgressDariStorage() {
+    const checkboxes = document.querySelectorAll('.pillar-check');
+    checkboxes.forEach(cb => {
+      const key     = cb.dataset.key;
+      const tersimpan = localStorage.getItem('bisnis5_' + key);
+      if (tersimpan === 'true') {
+        cb.checked = true;
+      }
+    });
+    // Update semua progress bar setelah load
+    for (let p = 1; p <= 5; p++) perbaruiProgressBar(p);
+  }
+
+  /**
+   * Menghitung berapa checkbox yang dicentang dalam satu pilar
+   * dan memperbarui progress bar + label.
+   */
+  function perbaruiProgressBar(pilarKe) {
+    const checkboxes = document.querySelectorAll(
+      `.pillar-check[data-key^="p${pilarKe}-"]`
+    );
+    const jumlahDicentang = Array.from(checkboxes).filter(cb => cb.checked).length;
+    const persen          = (jumlahDicentang / TOTAL_PER_PILAR) * 100;
+
+    const bar   = document.querySelector(`.progress-bar[data-pillar="${pilarKe}"]`);
+    const label = document.querySelector(`.progress-label[data-pillar="${pilarKe}"]`);
+
+    if (bar)   bar.style.width        = persen + '%';
+    if (label) label.textContent      = `${jumlahDicentang} / ${TOTAL_PER_PILAR}`;
+
+    // Efek "selesai" pada kartu artikel
+    if (persen === 100) {
+      bar?.parentElement?.parentElement?.previousElementSibling?.querySelector('.progress-label')?.classList.add('text-brand-green');
+    }
+  }
+
+  /**
+   * Event delegation – satu listener di body menangkap semua
+   * klik checkbox .pillar-check.
+   */
+  document.body.addEventListener('change', function (e) {
+    const cb = e.target;
+    if (!cb.classList.contains('pillar-check')) return;
+
+    const key    = cb.dataset.key;           // e.g. "p1-c2"
+    const pilarKe = parseInt(key.charAt(1), 10); // 1–5
+
+    // Simpan ke localStorage
+    localStorage.setItem('bisnis5_' + key, cb.checked);
+
+    // Perbarui progress bar pilar yang bersangkutan
+    perbaruiProgressBar(pilarKe);
+
+    // Animasi centang
+    if (cb.checked) {
+      const label = cb.closest('label');
+      if (label) {
+        label.style.transition = 'opacity 0.2s';
+        label.style.opacity = '0.6';
+        setTimeout(() => { label.style.opacity = '1'; }, 200);
+      }
+
+      // Tampilkan toast jika semua pilar selesai
+      const allChecks = document.querySelectorAll('.pillar-check');
+      const semuaSelesai = Array.from(allChecks).every(c => c.checked);
+      if (semuaSelesai) tampilkanToast('🎉 Luar biasa! Kamu telah menyelesaikan semua 5 langkah bisnis!', 'green');
+    }
+  });
+
+  // Muat progres saat DOM siap
+  muatProgressDariStorage();
+
+
+  /* ================================================================
+     HELPER – Toast notification
+  ================================================================ */
+  function tampilkanToast(pesan, warna = 'blue') {
+    // Hapus toast lama jika ada
+    const lama = document.getElementById('bisnis5-toast');
+    if (lama) lama.remove();
+
+    const warnaCls = warna === 'green'
+      ? 'bg-emerald-600'
+      : 'bg-brand-blue';
+
+    const toast = document.createElement('div');
+    toast.id = 'bisnis5-toast';
+    toast.setAttribute('role', 'status');
+    toast.setAttribute('aria-live', 'polite');
+    toast.className = [
+      'fixed', 'bottom-6', 'left-1/2', '-translate-x-1/2',
+      'z-[9999]', warnaCls, 'text-white', 'text-sm', 'font-semibold',
+      'px-5', 'py-3', 'rounded-2xl', 'shadow-xl',
+      'transition-all', 'duration-300',
+      'opacity-0', 'translate-y-4',
+    ].join(' ');
+    toast.textContent = pesan;
+    document.body.appendChild(toast);
+
+    requestAnimationFrame(() => {
+      toast.classList.remove('opacity-0', 'translate-y-4');
+      toast.classList.add('opacity-100', 'translate-y-0');
+    });
+
+    setTimeout(() => {
+      toast.classList.add('opacity-0', 'translate-y-4');
+      setTimeout(() => toast.remove(), 400);
+    }, 4000);
+  }
+
+
+  /* ================================================================
+     4. BUSINESS READINESS QUIZ
+  ================================================================ */
+
+  /** ── Data soal ── */
+  const SOAL_KUIS = [
+    {
+      langkah: 'Validasi Pasar',
+      ikon: '🔍',
+      pertanyaan:
+        'Kamu punya ide membuat "Sabun Cuci Piring Beraroma Kopi". Sebelum memproduksi 500 unit, langkah PERTAMA yang paling tepat adalah…',
+      opsi: [
+        { teks: 'Langsung produksi 500 unit agar bisa segera dijual.' },
+        { teks: 'Buat 10 sampel, bagikan gratis ke tetangga, lalu minta feedback jujur.' },
+        { teks: 'Pasang iklan berbayar di Instagram sebelum produk jadi.' },
+        { teks: 'Daftarkan merek ke Kemenkumham agar tidak ditiru.' },
+      ],
+      jawaban: 1,
+      penjelasan: {
+        benar:
+          '✅ <strong>Tepat sekali!</strong> Membuat sampel kecil dan mengumpulkan feedback nyata adalah inti dari validasi ide. Cara ini meminimalkan risiko rugi besar sebelum produksi massal — kamu tahu persis apakah produkmu benar-benar diinginkan pasar.',
+        salah: [
+          '❌ <strong>Terlalu berisiko.</strong> Memproduksi 500 unit tanpa validasi bisa berakhir dengan stok menumpuk. Selalu uji dulu dengan skala kecil sebelum berproduksi besar.',
+          null,
+          '❌ <strong>Urutan terbalik.</strong> Beriklan sebelum produk terbukti diminati hanya akan membuang uang. Validasi dulu, baru promosi.',
+          '❌ <strong>Kurang prioritas.</strong> Mendaftarkan merek penting, tapi bukan langkah pertama. Pastikan produkmu laku dulu sebelum mengurus legalitas.',
+        ],
+      },
+    },
+    {
+      langkah: 'Arus Kas vs Omset',
+      ikon: '💸',
+      pertanyaan:
+        'Warung Bu Sari punya omset Rp 30 juta/bulan, namun setiap tanggal 25 ia selalu kehabisan uang tunai untuk beli stok. Masalah utama warung Bu Sari adalah…',
+      opsi: [
+        { teks: 'Omset terlalu kecil, harus ditingkatkan dua kali lipat.' },
+        { teks: 'Terlalu banyak utang ke bank yang harus dilunasi.' },
+        { teks: 'Arus kas (cash flow) yang buruk — uang masuk dan keluar tidak terencana.' },
+        { teks: 'Harga jual produk terlalu rendah dari harga pasar.' },
+      ],
+      jawaban: 2,
+      penjelasan: {
+        benar:
+          '✅ <strong>Benar!</strong> Omset besar bukan jaminan bisnis sehat. Masalah Bu Sari adalah <em>cash flow</em> — uang masuk mungkin diterima di awal bulan, tapi pengeluaran stok jatuh di akhir bulan tanpa cadangan dana. Omset tinggi dengan manajemen kas buruk tetap bisa bangkrut.',
+        salah: [
+          '❌ <strong>Bukan masalah utamanya.</strong> Omset Rp 30 juta sudah cukup besar untuk warung. Menaikkan omset tanpa memperbaiki manajemen kas justru memperburuk masalah.',
+          '❌ <strong>Belum tentu.</strong> Tidak ada informasi soal utang bank. Jangan berasumsi — fokus pada fakta yang ada: ia kehabisan kas di tanggal tertentu secara rutin.',
+          null,
+          '❌ <strong>Tidak cukup bukti.</strong> Tidak ada data yang menyebut harga jualnya rendah. Masalah timing arus kas adalah diagnosis yang paling tepat berdasarkan informasi yang diberikan.',
+        ],
+      },
+    },
+    {
+      langkah: 'Perhitungan Margin',
+      ikon: '🧮',
+      pertanyaan:
+        'Kamu membeli kaos polos seharga Rp 40.000, lalu menjualnya seharga Rp 60.000. Berapakah margin keuntungan (markup) kamu terhadap modal?',
+      opsi: [
+        { teks: '25% — karena selisih harga adalah Rp 20.000 dari total Rp 80.000.' },
+        { teks: '50% — karena untung Rp 20.000 dibagi modal Rp 40.000.' },
+        { teks: '33,3% — karena untung Rp 20.000 dibagi harga jual Rp 60.000.' },
+        { teks: '20% — karena harga naik Rp 20.000 dari Rp 100.000 standar pasar.' },
+      ],
+      jawaban: 1,
+      penjelasan: {
+        benar:
+          '✅ <strong>Tepat!</strong> Markup terhadap modal = (Untung ÷ Modal) × 100% = (20.000 ÷ 40.000) × 100% = <strong>50%</strong>. Ini cara paling umum digunakan pebisnis UMKM untuk menentukan harga jual. Kamu sudah paham dasar penetapan harga!',
+        salah: [
+          '❌ <strong>Kurang tepat.</strong> Rumus ini tidak standar dalam bisnis. Perhitungan markup yang benar: (Untung ÷ Modal) × 100% = (20.000 ÷ 40.000) × 100% = 50%.',
+          null,
+          '❌ <strong>Ini adalah gross margin, bukan markup.</strong> Membagi keuntungan dengan harga jual memang menghasilkan 33,3%, tapi rumus yang umum dipakai UMKM adalah markup: untung dibagi modal, bukan harga jual.',
+          '❌ <strong>Angka Rp 100.000 tidak ada dalam soal.</strong> Selalu hitung berdasarkan data yang ada: (20.000 ÷ 40.000) × 100% = 50%.',
+        ],
+      },
+    },
+  ];
+
+  /** ── Badge berdasarkan skor ── */
+  const BADGE_KONFIGURASI = [
+    {
+      minSkor: 3,
+      judul:   '🚀 Siap Eksekusi!',
+      warna:   'from-emerald-500 to-teal-600',
+      barWarna:'bg-emerald-500',
+      deskripsi:
+        'Kamu sudah punya pemahaman bisnis yang solid! Kamu tahu cara memvalidasi ide, mengelola arus kas, dan menghitung margin dengan benar. Saatnya eksekusi — langsung mulai 5 Langkah di bawah ini!',
+      descClass: 'bg-emerald-50 text-emerald-800 border border-emerald-200',
+    },
+    {
+      minSkor: 2,
+      judul:   '📈 Hampir Siap!',
+      warna:   'from-brand-blue to-blue-700',
+      barWarna:'bg-brand-blue',
+      deskripsi:
+        'Bagus! Kamu sudah menguasai sebagian besar konsep dasar bisnis. Masih ada satu area yang perlu diperkuat — baca ulang penjelasan di soal yang salah, lalu lanjutkan ke 5 Langkah untuk memantapkan pemahamanmu.',
+      descClass: 'bg-blue-50 text-blue-800 border border-blue-200',
+    },
+    {
+      minSkor: 1,
+      judul:   '📚 Terus Belajar!',
+      warna:   'from-amber-400 to-orange-500',
+      barWarna:'bg-amber-400',
+      deskripsi:
+        'Jangan menyerah! Setiap pebisnis sukses dimulai dari titik yang sama: belajar dari nol. Baca kembali penjelasan di tiap soal, lalu ikuti 5 Langkah kami. Progres kecil setiap hari akan membawa hasil besar.',
+      descClass: 'bg-amber-50 text-amber-800 border border-amber-200',
+    },
+    {
+      minSkor: 0,
+      judul:   '💪 Perlu Belajar Lagi',
+      warna:   'from-rose-500 to-pink-600',
+      barWarna:'bg-rose-500',
+      deskripsi:
+        'Belum apa-apa! Semua pebisnis sukses pernah berada di posisimu. Platform BISNIS5 dirancang tepat untuk kamu — mulai dari Langkah 1 dan ikuti setiap tahap dengan sabar. Ulangi kuis ini setelah belajar, ya!',
+      descClass: 'bg-rose-50 text-rose-800 border border-rose-200',
+    },
+  ];
+
+  /** ── State ── */
+  let kuisIndex    = 0;
+  let skor         = 0;
+  let sudahDijawab = false;
+  const jawabanUser = [];
+
+  /** ── DOM refs ── */
+  const elQuestion    = document.getElementById('quiz-question');
+  const elOptions     = document.getElementById('quiz-options');
+  const elFeedback    = document.getElementById('quiz-feedback');
+  const elStepLabel   = document.getElementById('quiz-step-label');
+  const elStepSub     = document.getElementById('quiz-step-sub');
+  const elStepIcon    = document.getElementById('quiz-step-icon');
+  const btnCek        = document.getElementById('btn-cek-jawaban');
+  const btnBerikutnya = document.getElementById('btn-soal-berikutnya');
+  const quizContainer = document.getElementById('quiz-container');
+  const quizResult    = document.getElementById('quiz-result');
+  const btnUlangi     = document.getElementById('btn-ulangi-quiz');
+  const dots          = document.querySelectorAll('.quiz-dot');
+
+  /** ── Render soal ke layar ── */
+  function renderSoal(idx) {
+    const soal   = SOAL_KUIS[idx];
+    sudahDijawab = false;
+
+    // Reset UI state
+    elFeedback.classList.add('hidden');
+    elFeedback.innerHTML = '';
+    btnCek.disabled = true;
+    btnCek.classList.remove('hidden');
+    btnBerikutnya.classList.add('hidden');
+
+    // Header
+    elStepLabel.textContent = 'Pertanyaan ' + (idx + 1) + ' dari ' + SOAL_KUIS.length;
+    elStepSub.textContent   = soal.langkah;
+    elStepIcon.textContent  = soal.ikon;
+
+    // Accessible progress dots
+    const progressBar = btnCek.closest('.p-6, .p-8')?.closest('[role="progressbar"]') ||
+                        document.querySelector('[role="progressbar"]');
+    if (progressBar) progressBar.setAttribute('aria-valuenow', idx + 1);
+
+    dots.forEach(function(dot, i) {
+      if (i < idx) {
+        dot.className = 'quiz-dot w-2.5 h-2.5 rounded-full bg-white';
+      } else if (i === idx) {
+        dot.className = 'quiz-dot w-2.5 h-2.5 rounded-full bg-white ring-2 ring-white/50 scale-125';
+      } else {
+        dot.className = 'quiz-dot w-2.5 h-2.5 rounded-full bg-white/30';
+      }
+    });
+
+    // Question text
+    elQuestion.textContent = soal.pertanyaan;
+
+    // Build option elements
+    elOptions.innerHTML = '';
+    soal.opsi.forEach(function(opsi, i) {
+      var optId = 'quiz-opt-' + idx + '-' + i;
+
+      var lbl = document.createElement('label');
+      lbl.htmlFor = optId;
+      lbl.className = [
+        'quiz-option-label flex items-start gap-3',
+        'rounded-xl border-2 border-slate-200 bg-slate-50',
+        'px-4 py-3.5 cursor-pointer text-sm text-slate-700 font-medium leading-snug',
+        'hover:border-brand-blue hover:bg-blue-50',
+      ].join(' ');
+
+      var radio = document.createElement('input');
+      radio.type      = 'radio';
+      radio.name      = 'quiz-soal-' + idx;
+      radio.id        = optId;
+      radio.value     = i;
+      radio.className = 'mt-0.5 w-4 h-4 accent-blue-600 cursor-pointer shrink-0';
+      radio.addEventListener('change', function() {
+        btnCek.disabled = false;
+        // Highlight selected option
+        elOptions.querySelectorAll('.quiz-option-label').forEach(function(l) {
+          l.classList.remove('border-brand-blue', 'bg-blue-50', 'text-brand-blue');
+          l.classList.add('border-slate-200', 'bg-slate-50', 'text-slate-700');
+        });
+        lbl.classList.remove('border-slate-200', 'bg-slate-50', 'text-slate-700');
+        lbl.classList.add('border-brand-blue', 'bg-blue-50', 'text-brand-blue');
+      });
+
+      var letter = document.createElement('span');
+      letter.className   = 'shrink-0 w-5 h-5 rounded-full bg-slate-200 flex items-center justify-center text-xs font-black text-slate-600 mt-0.5';
+      letter.textContent = String.fromCharCode(65 + i);
+      letter.setAttribute('aria-hidden', 'true');
+
+      var txt = document.createElement('span');
+      txt.textContent = opsi.teks;
+
+      lbl.appendChild(radio);
+      lbl.appendChild(letter);
+      lbl.appendChild(txt);
+      elOptions.appendChild(lbl);
+    });
+
+    // Fade-in animation
+    elOptions.style.opacity = '0';
+    elOptions.style.transform = 'translateY(6px)';
+    requestAnimationFrame(function() {
+      elOptions.style.transition = 'opacity 0.25s ease, transform 0.25s ease';
+      elOptions.style.opacity    = '1';
+      elOptions.style.transform  = 'translateY(0)';
+    });
+  }
+
+  /** ── Cek jawaban ── */
+  btnCek.addEventListener('click', function() {
+    if (sudahDijawab) return;
+    var soal     = SOAL_KUIS[kuisIndex];
+    var selected = elOptions.querySelector('input[type="radio"]:checked');
+    if (!selected) return;
+
+    var pilihanIdx = parseInt(selected.value, 10);
+    var benar      = pilihanIdx === soal.jawaban;
+    sudahDijawab   = true;
+
+    jawabanUser[kuisIndex] = pilihanIdx;
+    if (benar) skor++;
+
+    // Lock all radios
+    elOptions.querySelectorAll('input[type="radio"]').forEach(function(r) {
+      r.disabled = true;
+    });
+
+    // Color-code each option
+    elOptions.querySelectorAll('.quiz-option-label').forEach(function(lbl, i) {
+      // strip all conditional classes first
+      lbl.classList.remove(
+        'border-slate-200', 'bg-slate-50', 'text-slate-700',
+        'hover:border-brand-blue', 'hover:bg-blue-50',
+        'border-brand-blue', 'bg-blue-50', 'text-brand-blue',
+        'cursor-pointer'
+      );
+      lbl.style.cursor = 'default';
+
+      if (i === soal.jawaban) {
+        // Always show the correct answer in green
+        lbl.classList.add('border-emerald-400', 'bg-emerald-50', 'text-emerald-800');
+        var circle = lbl.querySelector('span');
+        if (circle) { circle.className = 'shrink-0 w-5 h-5 rounded-full bg-emerald-500 flex items-center justify-center text-xs font-black text-white mt-0.5'; }
+      } else if (i === pilihanIdx && !benar) {
+        // Wrong user choice in red
+        lbl.classList.add('border-rose-400', 'bg-rose-50', 'text-rose-700');
+        var circle = lbl.querySelector('span');
+        if (circle) { circle.className = 'shrink-0 w-5 h-5 rounded-full bg-rose-500 flex items-center justify-center text-xs font-black text-white mt-0.5'; }
+      } else {
+        // Unchosen, not correct
+        lbl.classList.add('border-slate-100', 'bg-white', 'text-slate-400');
+      }
+    });
+
+    // Build feedback message
+    var pesanFeedback;
+    if (benar) {
+      pesanFeedback        = soal.penjelasan.benar;
+      elFeedback.className = 'mt-5 rounded-2xl p-4 text-sm leading-relaxed font-medium bg-emerald-50 text-emerald-800 border border-emerald-200';
+    } else {
+      var pesanSalah = soal.penjelasan.salah[pilihanIdx];
+      var wrongMsg   = pesanSalah
+        ? pesanSalah
+        : '❌ <strong>Kurang tepat.</strong> Jawaban yang benar sudah ditandai dengan warna hijau di atas.';
+      pesanFeedback = wrongMsg +
+        '<br><br>💡 <strong>Penjelasan jawaban benar:</strong> ' +
+        soal.penjelasan.benar.replace(/^✅\s*/, '');
+      elFeedback.className = 'mt-5 rounded-2xl p-4 text-sm leading-relaxed font-medium bg-rose-50 text-rose-800 border border-rose-200';
+    }
+    elFeedback.innerHTML = pesanFeedback;
+    elFeedback.classList.remove('hidden');
+
+    // Smooth scroll to feedback
+    setTimeout(function() {
+      elFeedback.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }, 80);
+
+    // Swap action buttons
+    btnCek.classList.add('hidden');
+    if (kuisIndex < SOAL_KUIS.length - 1) {
+      btnBerikutnya.innerHTML = 'Soal Berikutnya <span aria-hidden="true">→</span>';
+    } else {
+      btnBerikutnya.innerHTML = '🏁 Lihat Hasil Kuis';
+    }
+    btnBerikutnya.classList.remove('hidden');
+  });
+
+  /** ── Soal berikutnya / tampilkan hasil ── */
+  btnBerikutnya.addEventListener('click', function() {
+    kuisIndex++;
+    if (kuisIndex < SOAL_KUIS.length) {
+      renderSoal(kuisIndex);
+      quizContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else {
+      tampilkanHasilKuis();
+    }
+  });
+
+  /** ── Render kartu hasil akhir ── */
+  function tampilkanHasilKuis() {
+    quizContainer.classList.add('hidden');
+    quizResult.classList.remove('hidden');
+    quizResult.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+    var pct   = Math.round((skor / SOAL_KUIS.length) * 100);
+    var badge = BADGE_KONFIGURASI.find(function(b) { return skor >= b.minSkor; });
+
+    // Result header gradient
+    document.getElementById('result-header').className =
+      'px-6 py-8 text-center space-y-3 bg-gradient-to-br ' + badge.warna;
+    document.getElementById('result-badge-title').textContent = badge.judul;
+    document.getElementById('result-score-text').textContent  =
+      'Kamu menjawab ' + skor + ' dari ' + SOAL_KUIS.length + ' soal dengan benar';
+
+    // Trophy
+    var trophyMap = { 3: '🏆', 2: '🥈', 1: '📖', 0: '💪' };
+    document.getElementById('result-trophy').textContent = trophyMap[skor] !== undefined ? trophyMap[skor] : '📖';
+
+    // Animated score bar
+    var pctText = document.getElementById('result-score-pct');
+    var pctBar  = document.getElementById('result-score-bar');
+    pctText.textContent = pct + '%';
+    pctBar.className    = 'h-3 rounded-full transition-all duration-700 ' + badge.barWarna;
+    setTimeout(function() { pctBar.style.width = pct + '%'; }, 120);
+
+    // Per-question recap list
+    var recapEl = document.getElementById('result-recap');
+    recapEl.innerHTML = '';
+    SOAL_KUIS.forEach(function(soal, i) {
+      var userIdx = jawabanUser[i];
+      var isBenar = userIdx === soal.jawaban;
+      var div     = document.createElement('div');
+      div.className = 'flex items-start gap-3 rounded-xl p-3 text-sm ' +
+        (isBenar
+          ? 'bg-emerald-50 border border-emerald-200'
+          : 'bg-rose-50 border border-rose-200');
+      div.innerHTML =
+        '<span class="shrink-0 text-base" aria-hidden="true">' + (isBenar ? '✅' : '❌') + '</span>' +
+        '<div>' +
+          '<p class="font-semibold leading-snug ' + (isBenar ? 'text-emerald-800' : 'text-rose-800') + '">' +
+            'Soal ' + (i + 1) + ': ' + soal.langkah +
+          '</p>' +
+          '<p class="text-xs mt-0.5 ' + (isBenar ? 'text-emerald-700' : 'text-rose-700') + '">' +
+            'Jawabanmu: <em>' + (soal.opsi[userIdx] ? soal.opsi[userIdx].teks : '—') + '</em>' +
+          '</p>' +
+        '</div>';
+      recapEl.appendChild(div);
+    });
+
+    // Badge description
+    var descEl    = document.getElementById('result-description');
+    descEl.className  = 'rounded-2xl p-4 text-sm leading-relaxed font-medium ' + badge.descClass;
+    descEl.textContent = badge.deskripsi;
+  }
+
+  /** ── Reset kuis ke awal ── */
+  function resetKuis() {
+    kuisIndex          = 0;
+    skor               = 0;
+    sudahDijawab       = false;
+    jawabanUser.length = 0;
+
+    quizResult.classList.add('hidden');
+    // Reset score bar width
+    var pctBar = document.getElementById('result-score-bar');
+    if (pctBar) pctBar.style.width = '0%';
+
+    quizContainer.classList.remove('hidden');
+    renderSoal(0);
+    document.getElementById('quiz-bisnis').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  btnUlangi.addEventListener('click', resetKuis);
+
+  // ── Boot: render soal pertama ──
+  renderSoal(0);
+
+
+  /* ================================================================
+     5. TOOLTIP SYSTEM
+     Hovering/clicking any .tooltip-term shows a contextual pop-up
+     with a beginner-friendly Indonesian explanation.
+  ================================================================ */
+
+  /** Dictionary of terms → { label, penjelasan } */
+  const KAMUS_TOOLTIP = {
+    'HPP': {
+      label: 'HPP — Harga Pokok Penjualan',
+      penjelasan: 'Total biaya yang kamu keluarkan untuk membuat atau membeli SATU unit produk. Contoh: bahan baku Rp 8.000 + ongkos kemasan Rp 2.000 = HPP Rp 10.000/unit.',
+    },
+    'omset': {
+      label: 'Omset',
+      penjelasan: 'Total uang yang masuk dari penjualan — BELUM dikurangi biaya apapun. Contoh: jual 100 kaos × Rp 60.000 = Omset Rp 6.000.000. Omset besar belum tentu untung besar!',
+    },
+    'Omset': {
+      label: 'Omset',
+      penjelasan: 'Total uang yang masuk dari penjualan — BELUM dikurangi biaya apapun. Contoh: jual 100 kaos × Rp 60.000 = Omset Rp 6.000.000. Omset besar belum tentu untung besar!',
+    },
+    'profit': {
+      label: 'Profit (Laba Bersih)',
+      penjelasan: 'Uang yang tersisa setelah SEMUA biaya dipotong dari omset. Rumus: Omset − HPP − Biaya Operasional = Profit. Inilah uang yang benar-benar jadi milikmu.',
+    },
+    'Profit': {
+      label: 'Profit (Laba Bersih)',
+      penjelasan: 'Uang yang tersisa setelah SEMUA biaya dipotong dari omset. Rumus: Omset − HPP − Biaya Operasional = Profit. Inilah uang yang benar-benar jadi milikmu.',
+    },
+    'BEP': {
+      label: 'BEP — Break Even Point',
+      penjelasan: 'Titik balik modal: jumlah unit yang harus terjual agar kamu tidak rugi dan tidak untung. Di atas angka BEP, setiap penjualan berarti keuntungan murni.',
+    },
+    'margin': {
+      label: 'Margin Keuntungan',
+      penjelasan: 'Persentase keuntungan dibanding modal. Contoh: modal Rp 40.000, jual Rp 60.000 → margin 50%. Semakin tinggi margin, semakin efisien bisnismu.',
+    },
+    'Margin': {
+      label: 'Margin Keuntungan',
+      penjelasan: 'Persentase keuntungan dibanding modal. Contoh: modal Rp 40.000, jual Rp 60.000 → margin 50%. Semakin tinggi margin, semakin efisien bisnismu.',
+    },
+    'kas': {
+      label: 'Kas (Cash)',
+      penjelasan: 'Uang tunai atau saldo rekening yang siap dipakai kapan saja. Berbeda dari keuntungan di atas kertas — bisnis bisa "untung" tapi tetap kehabisan kas jika pembayaran belum diterima.',
+    },
+    'cash flow': {
+      label: 'Cash Flow (Arus Kas)',
+      penjelasan: 'Aliran uang masuk dan keluar dari bisnis setiap periode. Cash flow positif artinya lebih banyak uang masuk dari yang keluar. Ini lebih penting dari sekadar omset besar.',
+    },
+    'stok': {
+      label: 'Stok (Inventaris)',
+      penjelasan: 'Jumlah barang yang tersedia untuk dijual. Stok terlalu sedikit = kehilangan penjualan. Stok terlalu banyak = modal mengendap dan risiko kedaluwarsa.',
+    },
+    'algoritma': {
+      label: 'Algoritma Platform',
+      penjelasan: 'Sistem otomatis TikTok/Instagram yang memutuskan kontenmu ditampilkan ke siapa. Konten yang relevan, konsisten, dan menarik akan "dipromosikan" gratis oleh algoritma ke lebih banyak pengguna.',
+    },
+    'organik': {
+      label: 'Jangkauan Organik',
+      penjelasan: 'Penonton atau pembeli yang datang TANPA kamu bayar iklan — mereka menemukan kontenmu lewat algoritma, rekomendasi teman, atau pencarian. Ini gratis dan berkelanjutan.',
+    },
+  };
+
+  const ttEl      = document.getElementById('bisnis5-tooltip');
+  const ttTerm    = document.getElementById('tt-term-label');
+  const ttBody    = document.getElementById('tt-body');
+  const ttArrow   = ttEl.querySelector('.tt-arrow');
+
+  let ttHideTimer = null;
+  let activeTerm  = null;
+
+  /** Position the tooltip relative to a trigger element */
+  function posisiTooltip(trigger) {
+    const rect    = trigger.getBoundingClientRect();
+    const ttW     = ttEl.offsetWidth  || 240;
+    const ttH     = ttEl.offsetHeight || 80;
+    const margin  = 10;
+    const vp      = { w: window.innerWidth, h: window.innerHeight };
+
+    // Prefer "below", fall back to "above" if not enough space
+    var posBelow = rect.bottom + margin + ttH <= vp.h;
+    var top, left;
+
+    if (posBelow) {
+      top = rect.bottom + margin + window.scrollY;
+      ttEl.classList.remove('tt-above');
+      ttEl.classList.add('tt-below');
+    } else {
+      top = rect.top - ttH - margin + window.scrollY;
+      ttEl.classList.remove('tt-below');
+      ttEl.classList.add('tt-above');
+    }
+
+    // Center horizontally over trigger, clamp to viewport
+    left = rect.left + (rect.width / 2) - (ttW / 2);
+    left = Math.max(margin, Math.min(left, vp.w - ttW - margin));
+
+    ttEl.style.top  = top  + 'px';
+    ttEl.style.left = left + 'px';
+
+    // Reposition arrow to point at trigger center
+    var triggerCenter = rect.left + rect.width / 2;
+    var arrowOffset   = triggerCenter - left;
+    arrowOffset = Math.max(16, Math.min(arrowOffset, ttW - 16));
+    ttArrow.style.left = arrowOffset + 'px';
+    ttArrow.style.transform = 'translateX(-50%) ' + (posBelow ? '' : 'rotate(180deg)');
+  }
+
+  function mostrarTooltip(trigger) {
+    clearTimeout(ttHideTimer);
+    activeTerm = trigger;
+
+    var key   = trigger.dataset.term;
+    var entry = KAMUS_TOOLTIP[key];
+    if (!entry) return;
+
+    ttTerm.textContent = entry.label;
+    ttBody.textContent = entry.penjelasan;
+    ttEl.setAttribute('aria-hidden', 'false');
+
+    // Must be visible (not display:none) before measuring height
+    ttEl.style.display = 'block';
+    // Force reflow so offsetHeight is correct
+    void ttEl.offsetHeight;
+    posisiTooltip(trigger);
+    ttEl.classList.add('tt-visible');
+  }
+
+  function sembunyikanTooltip(delay) {
+    delay = delay !== undefined ? delay : 120;
+    ttHideTimer = setTimeout(function() {
+      ttEl.classList.remove('tt-visible');
+      ttEl.setAttribute('aria-hidden', 'true');
+      activeTerm = null;
+    }, delay);
+  }
+
+  /** Event delegation on document for all .tooltip-term elements */
+  document.addEventListener('mouseover', function(e) {
+    var term = e.target.closest('.tooltip-term');
+    if (term) { mostrarTooltip(term); }
+  });
+
+  document.addEventListener('mouseout', function(e) {
+    var term = e.target.closest('.tooltip-term');
+    if (term) {
+      // Small delay so user can move mouse to tooltip without flicker
+      sembunyikanTooltip(150);
+    }
+  });
+
+  // Touch / click support — toggle on tap
+  document.addEventListener('click', function(e) {
+    var term = e.target.closest('.tooltip-term');
+    if (term) {
+      e.stopPropagation();
+      if (activeTerm === term) {
+        sembunyikanTooltip(0);
+      } else {
+        mostrarTooltip(term);
+      }
+      return;
+    }
+    // Click anywhere else closes tooltip
+    sembunyikanTooltip(0);
+  });
+
+  // Reposition on scroll/resize
+  window.addEventListener('scroll', function() {
+    if (activeTerm) posisiTooltip(activeTerm);
+  }, { passive: true });
+
+  window.addEventListener('resize', function() {
+    if (activeTerm) posisiTooltip(activeTerm);
+  });
+
+  // Keyboard accessibility — show on focus, hide on blur
+  document.addEventListener('focusin', function(e) {
+    var term = e.target.closest('.tooltip-term');
+    if (term) { mostrarTooltip(term); }
+  });
+
+  document.addEventListener('focusout', function(e) {
+    var term = e.target.closest('.tooltip-term');
+    if (term) { sembunyikanTooltip(200); }
+  });
+
+  // Make tooltip-term elements keyboard-focusable
+  document.querySelectorAll('.tooltip-term').forEach(function(el) {
+    el.setAttribute('tabindex', '0');
+    el.setAttribute('role', 'button');
+    el.setAttribute('aria-describedby', 'bisnis5-tooltip');
+    el.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        if (activeTerm === el) {
+          sembunyikanTooltip(0);
+        } else {
+          mostrarTooltip(el);
+        }
+      }
+      if (e.key === 'Escape') { sembunyikanTooltip(0); }
+    });
+  });
+
+  </script>
+
+</body>
+</html>
